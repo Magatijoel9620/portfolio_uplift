@@ -6,6 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import AppShowcase from "@/components/AppShowcase";
 import ServiceDiscovery from "@/components/ServiceDiscovery";
 import TrustSignals from "@/components/TrustSignals";
+import EditorialSection from "@/components/EditorialSection";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <AppShowcase />
       <Capabilities />
       <TrustSignals />
+      <EditorialSection />
       <About />
       <Contact />
       <SiteFooter />

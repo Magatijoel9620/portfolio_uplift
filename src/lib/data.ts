@@ -785,7 +785,10 @@ The project showcases scalable React architecture, reusable components, configur
   },
 ];
 
+export type PostCategory = "Product development" | "Web & digital" | "Engineering & systems" | "Automation & AI";
+
 export type Post = {
+  category: PostCategory;
   slug: string;
   title: string;
   date: string;
@@ -802,6 +805,7 @@ export const posts: Post[] = [
   {
     slug: "building-landlord-ledger-property-management-app",
 
+    category: "Product development",
     title:
       "Landlord Ledger: Bringing Rental Operations Into One Clear Picture",
 
@@ -1047,6 +1051,7 @@ That's what made Landlord Ledger one of the more interesting applications I've w
   {
     slug: "building-farmora-farm-management-app",
 
+    category: "Product development",
     title: "Farmora: Making Everyday Farm Operations Easier to Manage",
 
     date: "2026-09-17",
@@ -1433,6 +1438,7 @@ That is what makes Farmora one of the most interesting applications I have worke
   {
     slug: "building-devpilot-personal-productivity-and-project-management-app",
 
+    category: "Product development",
     title:
       "DevPilot: Turning a Busy Workload Into a Clear Plan",
 
@@ -1696,6 +1702,7 @@ That is the direction I want to take DevPilot: a focused, dependable workspace t
   },
   {
   slug: "building-civicforge-political-campaign-platform",
+    category: "Product development",
   title:
     "CivicForge: Building a Digital Platform for Modern Political Campaigns",
 
@@ -1978,6 +1985,7 @@ That is the direction I want to take CivicForge: a reusable digital platform tha
   {
     slug: "building-a-reusable-payment-engine-for-multiple-saas-products",
 
+    category: "Engineering & systems",
     title: "One Payment Backbone, Multiple SaaS Products: Inside My Payment Engine",
 
     date: "2026-10-04",
@@ -2267,6 +2275,7 @@ The next step is continuing to improve provider resilience, reconciliation, obse
   },
   {
     slug: "building-a-cross-platform-invoice-app-with-flutter",
+    category: "Product development",
     title: "InvoiceEasy: A Smarter Way to Create and Manage Invoices",
     date: "2026-09-14",
     excerpt:
@@ -2703,6 +2712,7 @@ The challenge is no longer simply building an invoice screen. It is building the
   {
     slug: "redesigning-kanyi-j-company-advocates-website",
 
+    category: "Web & digital",
     title:
       "Kanyi J & Company Advocates: A More Modern Digital First Impression",
 
@@ -2895,6 +2905,7 @@ A website should not simply look modern. It should help the organization communi
   {
     slug: "building-adoyo-j-company-advocates-digital-presence",
 
+    category: "Web & digital",
     title:
       "Beyond a Website: Giving Adoyo J & Company Advocates a Cohesive Digital Presence",
 
@@ -3184,6 +3195,7 @@ For me, the project was an opportunity to apply a broader approach to digital de
   {
     slug: "designing-clarity-solutions-digital-experience-concept",
 
+    category: "Web & digital",
     title:
       "Clarity Solutions: Turning Visual Technology Into a Clear Online Story",
 
@@ -3509,6 +3521,7 @@ That was the idea behind the Clarity Solutions concept.
   },
   {
     slug: "building-a-config-driven-multi-industry-website-starter-kit",
+    category: "Engineering & systems",
     title:
       "One Foundation, Many Industries: My Config-Driven Website System",
     date: "2026-07-12",
@@ -3646,6 +3659,7 @@ I am no longer only building websites. I am building a system that makes future 
   {
     slug: "building-a-config-driven-logistics-website-starter-kit",
 
+    category: "Web & digital",
     title: "A Logistics Website Built Around the Way Freight Businesses Work",
 
     date: "2026-08-05",
@@ -3840,6 +3854,7 @@ The goal isn't just to build attractive websites—it's to create scalable found
 
   {
     slug: "automating-data-analysis-with-google-apps-script",
+    category: "Automation & AI",
     title: "From Repetitive Spreadsheets to Faster Insights with Google Apps Script",
     date: "2024-08-15",
     excerpt:
@@ -3950,6 +3965,7 @@ Sometimes the best software solution is not a completely new platform. It is a t
 
 {
   slug: "building-a-church-website-with-django",
+    category: "Web & digital",
   title: "Building a Modern Church Website with Next.js and Django",
   date: "2026-10-27",
   excerpt:
@@ -4067,6 +4083,7 @@ The goal is simple: help the church maintain its digital presence, share its sto
 },
   {
     slug: "building-fintrack-ai",
+    category: "Product development",
     title: "FinTrack AI (FINAI): Making Personal Finance Easier to Understand",
     date: "2024-08-05",
     excerpt:
@@ -4181,6 +4198,7 @@ The project reinforced an important idea: AI is most valuable when it helps user
 
   {
     slug: "building-an-expense-tracker-with-flutter",
+    category: "Product development",
     title: "Keeping Spending in Sight: An Expense Tracker Built with Flutter",
     date: "2024-08-02",
     excerpt:
@@ -4278,6 +4296,7 @@ For now, the app succeeds at its original goal: helping users notice where their
 
   {
     slug: "building-a-flutter-food-app-with-firebase",
+    category: "Product development",
     title: "Inside a Flutter Food App: Connecting the Menu, Orders and Firebase",
     date: "2024-07-28",
     excerpt:
@@ -4376,6 +4395,7 @@ The project reinforced a simple principle: every second and every tap matters wh
 
   {
     slug: "developing-a-booking-app-with-nextjs",
+    category: "Product development",
     title: "A Booking Experience That Feels Simple from First Click to Confirmation",
     date: "2024-07-25",
     excerpt:
@@ -4484,6 +4504,7 @@ The project gave me a deeper appreciation for the amount of logic hidden behind 
 
   {
     slug: "building-an-e-commerce-platform-with-nextjs",
+    category: "Product development",
     title: "From Product Browsing to Checkout: An E-Commerce Platform with Next.js",
     date: "2024-07-22",
     excerpt:
@@ -4602,6 +4623,7 @@ The project showed me that the best e-commerce experience is built when complex 
 
   {
     slug: "leveraging-ai-for-travel-planning",
+    category: "Automation & AI",
     title: "Planning the Journey with AI: A More Personal Travel Experience",
     date: "2024-07-10",
     excerpt:
@@ -4710,6 +4732,7 @@ The project demonstrated how AI can make complex planning feel lighter while sti
 
   {
     slug: "designing-my-personal-portfolio",
+    category: "Web & digital",
     title:
       "A Portfolio That Tells the Story Behind the Work",
     date: "2024-06-18",

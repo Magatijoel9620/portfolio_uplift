@@ -2,8 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projects } from "@/lib/data";
+import { getImageDimensions } from "@/lib/image-dimensions";
 
 const filters = [
   { label: "All work", value: "All" },
@@ -15,9 +18,11 @@ const filters = [
   { label: "Websites", value: "Website" },
 ];
 
-const imageRatios = ["aspect-[4/3]", "aspect-[5/4]", "aspect-[3/4]", "aspect-[16/10]", "aspect-[1/1]"];
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function ProjectArchive() {
+  const archiveRef = useRef<HTMLDivElement>(null);
   const [activeFilter, setActiveFilter] = useState("All");
   const [query, setQuery] = useState("");
 
@@ -39,6 +44,25 @@ export default function ProjectArchive() {
       return searchable.includes(normalizedQuery);
     });
   }, [activeFilter, query]);
+
+  useLayoutEffect(() => {
+    const archive = archiveRef.current;
+    if (!archive || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const context = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>(".project-masonry-item", archive);
+      if (!cards.length) return;
+      gsap.fromTo(cards, { autoAlpha: 0, y: 28 }, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.72,
+        stagger: 0.055,
+        ease: "power3.out",
+        clearProps: "opacity,visibility,transform",
+        scrollTrigger: { trigger: archive, start: "top 86%", once: true },
+      });
+    }, archive);
+    return () => context.revert();
+  }, [visibleProjects]);
 
   return (
     <>
@@ -78,11 +102,13 @@ export default function ProjectArchive() {
       </div>
 
       {visibleProjects.length > 0 ? (
-        <div className="project-masonry">
-          {visibleProjects.map((project, index) => (
+        <div ref={archiveRef} className="project-masonry">
+          {visibleProjects.map((project) => {
+            const dimensions = getImageDimensions(project.imageUrl);
+            return (
             <article key={project.slug} className="project-masonry-item">
               <Link href={`/projects/${project.slug}`} className="archive-project-card group">
-                <div className={`archive-project-media ${imageRatios[index % imageRatios.length]}`}>
+                <div className="archive-project-media" style={{ aspectRatio: `${dimensions.width} / ${dimensions.height}` }}>
                   <Image
                     src={project.imageUrl}
                     alt={`${project.title} project preview`}
@@ -111,7 +137,8 @@ export default function ProjectArchive() {
                 </div>
               </Link>
             </article>
-          ))}
+            );
+          })}
         </div>
       ) : (
         <div className="archive-empty">

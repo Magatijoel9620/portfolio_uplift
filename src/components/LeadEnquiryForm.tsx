@@ -55,35 +55,41 @@ export default function LeadEnquiryForm() {
   const labelClass = "block text-xs font-medium tracking-wide text-white/70";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" aria-describedby="enquiry-privacy enquiry-status">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className={labelClass}>
-          Your name <span className="text-[#d7ff65]">*</span>
-          <input className={fieldClass} name="name" autoComplete="name" minLength={2} maxLength={100} required placeholder="How should we address you?" />
-        </label>
-        <label className={labelClass}>
-          Email address <span className="text-[#d7ff65]">*</span>
-          <input className={fieldClass} type="email" name="email" autoComplete="email" maxLength={254} required placeholder="you@company.com" />
-        </label>
-      </div>
+    <form onSubmit={handleSubmit} className="space-y-6" aria-describedby="enquiry-privacy enquiry-status">
+      <fieldset className="space-y-5">
+        <legend className="mb-1 text-xs font-medium uppercase tracking-[.14em] text-white/35">Your details</legend>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <label className={labelClass}>
+            Your name <span className="text-[#d7ff65]">*</span>
+            <input className={fieldClass} name="name" autoComplete="name" minLength={2} maxLength={100} required placeholder="How should we address you?" />
+          </label>
+          <label className={labelClass}>
+            Email address <span className="text-[#d7ff65]">*</span>
+            <input className={fieldClass} type="email" name="email" autoComplete="email" maxLength={254} required placeholder="you@company.com" />
+          </label>
+        </div>
+      </fieldset>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className={labelClass}>
-          Organisation <span className="font-normal text-white/30">(optional)</span>
-          <input className={fieldClass} name="organisation" autoComplete="organization" maxLength={120} placeholder="Business or organisation" />
-        </label>
-        <label className={labelClass}>
-          What can we help with?
-          <select className={fieldClass} name="service" defaultValue="Not sure yet">
-            {serviceOptions.map((option) => <option key={option} value={option} className="bg-[#101213]">{option}</option>)}
-          </select>
-        </label>
-      </div>
+      <fieldset className="space-y-5">
+        <legend className="mb-1 text-xs font-medium uppercase tracking-[.14em] text-white/35">Project context</legend>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <label className={labelClass}>
+            Organisation <span className="font-normal text-white/30">(optional)</span>
+            <input className={fieldClass} name="organisation" autoComplete="organization" maxLength={120} placeholder="Business or organisation" />
+          </label>
+          <label className={labelClass}>
+            What can we help with?
+            <select className={fieldClass} name="service" defaultValue="Not sure yet">
+              {serviceOptions.map((option) => <option key={option} value={option} className="bg-[#101213]">{option}</option>)}
+            </select>
+          </label>
+        </div>
 
-      <label className={labelClass}>
-        Tell us a little about the project <span className="text-[#d7ff65]">*</span>
-        <textarea className={`${fieldClass} min-h-36 resize-y`} name="message" minLength={20} maxLength={5000} required placeholder="What are you trying to achieve, what is getting in the way, and what would a useful outcome look like?" />
-      </label>
+        <label className={labelClass}>
+          Tell us a little about the project <span className="text-[#d7ff65]">*</span>
+          <textarea className={`${fieldClass} min-h-36 resize-y`} name="message" minLength={20} maxLength={5000} required placeholder="What are you trying to achieve, what is getting in the way, and what would a useful outcome look like?" />
+        </label>
+      </fieldset>
 
       {/* Honeypot: legitimate visitors should never fill this field. */}
       <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">

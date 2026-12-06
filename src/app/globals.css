@@ -399,3 +399,109 @@ html{scroll-padding-top:6.5rem}body{min-width:320px}a,button,input,select,textar
   .marquee-group[aria-hidden="true"] { display: none; }
   .selected-work-media img, .archive-project-media img { transition: none; }
 }
+
+
+/* Phase 5 — editorial reading and discovery surfaces. */
+.article-content p { max-width: 72ch; }
+.article-content h2, .article-content h3, .article-content h4 { scroll-margin-top: 7rem; }
+.article-content pre { max-width: 100%; white-space: pre; }
+.article-content table { border-collapse: collapse; }
+.article-content a:focus-visible, .post-archive-card a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .editorial-featured, .editorial-featured img, .editorial-supporting-card, .editorial-supporting-card img, .post-archive-card, .post-archive-card img { transition: none !important; transform: none !important; }
+}
+
+/* Phase 6 — service capability scroll stack and compact mobile accordion. */
+.service-capabilities { position: relative; border-block: 1px solid rgba(255,255,255,.07); background: linear-gradient(180deg, rgba(255,255,255,.012), transparent 45%, rgba(255,255,255,.012)); }
+.service-stack-desktop { display: none; }
+.service-stack-mobile { display: block; }
+.service-accordion-row > summary { display: flex; min-height: 5.5rem; cursor: pointer; list-style: none; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; }
+.service-accordion-row > summary::-webkit-details-marker { display: none; }
+.service-accordion-row > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: .5rem; }
+.service-accordion-icon { display: grid; width: 2rem; height: 2rem; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; color: var(--accent); font-size: 1.2rem; transition: transform .2s ease, background .2s ease, color .2s ease; }
+.service-accordion-row[open] .service-accordion-icon { transform: rotate(45deg); background: var(--accent); color: #08090a; }
+@media (min-width: 768px) {
+  .service-stack-desktop { display: block; padding-bottom: 2rem; }
+  .service-stack-mobile { display: none; }
+  .service-stack-card { position: sticky; top: calc(6.25rem + var(--stack-offset, 0rem)); min-height: 22rem; margin-bottom: 1rem; }
+  .service-stack-card-inner { will-change: transform, filter; display: grid; min-height: 22rem; grid-template-columns: minmax(0, 1.25fr) minmax(15rem, .75fr); align-items: end; gap: 3rem; overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 1.65rem; background: linear-gradient(125deg, #15191a 0%, #101314 58%, #0b0d0e 100%); padding: clamp(1.6rem, 4vw, 3.5rem); box-shadow: 0 18px 55px rgba(0,0,0,.22); }
+  .service-stack-card:nth-child(even) .service-stack-card-inner { background: linear-gradient(125deg, #111516 0%, #171b1b 62%, #101213 100%); }
+  .service-stack-aside { max-width: 22rem; border-left: 1px solid rgba(255,255,255,.13); padding-left: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-accordion-icon { transition: none; }
+}
+
+/* Mini-phase — portfolio visual refinement. */
+.project-coverflow { position: relative; overflow: hidden; border-block: 1px solid rgba(255,255,255,.08); padding: 2.25rem 0 1.5rem; }
+.project-coverflow-heading { display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-start; justify-content: space-between; }
+.project-coverflow-controls { display: flex; align-items: center; gap: .85rem; }
+.project-coverflow-controls .ui-btn-icon { display: grid; width: 2.65rem; height: 2.65rem; place-items: center; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: rgba(255,255,255,.035); color: rgba(255,255,255,.8); font-size: 1.5rem; transition: border-color .2s ease, background .2s ease, color .2s ease; }
+.project-coverflow-controls .ui-btn-icon:hover { border-color: rgba(215,255,101,.45); background: rgba(215,255,101,.08); color: var(--accent); }
+.project-coverflow-stage { position: relative; display: flex; height: 22rem; align-items: center; justify-content: center; margin: 1.5rem auto 0; perspective: 1200px; transform-style: preserve-3d; }
+.project-coverflow-card { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; will-change: transform, opacity; width: min(74vw, 31rem); height: 19rem; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: 1.45rem; background: #101213; box-shadow: 0 24px 70px rgba(0,0,0,.32); backface-visibility: hidden; }
+.project-coverflow-card > a { position: absolute; inset: 0; display: block; }
+.project-coverflow-card img { transition: transform .7s ease; }
+.project-coverflow-card a:hover img { transform: scale(1.035); }
+.project-coverflow-card.is-active { border-color: rgba(215,255,101,.36); }
+.project-coverflow-overlay { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; background: linear-gradient(180deg, transparent, rgba(0,0,0,.88)); padding: 3.5rem 1.25rem 1.25rem; }
+.project-coverflow-overlay > span:first-child { color: rgba(255,255,255,.55); font-size: 8px; letter-spacing: .14em; text-transform: uppercase; }
+.project-coverflow-overlay strong { color: white; font-size: clamp(1.1rem, 2.2vw, 1.6rem); font-weight: 550; }
+.project-coverflow-overlay > span:last-child { color: var(--accent); font-size: .72rem; }
+.project-coverflow-caption { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.project-coverflow-dots { display: flex; align-items: center; gap: .45rem; }
+.project-coverflow-dots button { width: .42rem; height: .42rem; border-radius: 999px; background: rgba(255,255,255,.25); transition: width .2s ease, background .2s ease; }
+.project-coverflow-dots button.is-active { width: 1.35rem; background: var(--accent); }
+.project-coverflow-stage.is-reduced .project-coverflow-card { position: relative; left: auto; top: auto; transform: none; width: min(88vw, 38rem); }
+
+.editorial-archive-featured { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; }
+.editorial-archive-card { display: block; overflow: hidden; border: 1px solid rgba(255,255,255,.09); border-radius: 1.35rem; background: #101213; transition: border-color .25s ease, transform .25s ease, background .25s ease; }
+.editorial-archive-card:hover { border-color: rgba(255,255,255,.2); background: #121617; transform: translateY(-3px); }
+.editorial-archive-media { position: relative; overflow: hidden; background: #080a0b; }
+.editorial-archive-media img { transition: transform .7s ease; }
+.editorial-archive-card:hover .editorial-archive-media img { transform: scale(1.035); }
+.editorial-archive-category { position: absolute; top: .85rem; left: .85rem; max-width: calc(100% - 1.7rem); overflow: hidden; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; background: rgba(0,0,0,.55); padding: .42rem .65rem; color: rgba(255,255,255,.8); font-size: 8px; letter-spacing: .12em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; backdrop-filter: blur(12px); }
+.editorial-archive-copy { padding: 1.2rem; }
+.editorial-archive-lead .editorial-archive-copy { padding: 1.35rem; }
+.editorial-archive-wall { columns: 1; column-gap: 1rem; margin-top: 1.25rem; }
+.editorial-archive-wall .editorial-archive-card { display: inline-block; width: 100%; margin: 0 0 1rem; break-inside: avoid; }
+
+.about-work-ring-section { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 2rem; overflow: hidden; border-block: 1px solid rgba(255,255,255,.08); padding: 2rem 0; }
+.about-work-ring-stage { position: relative; display: grid; min-width: 0; height: 19rem; place-items: center; perspective: 1000px; }
+.about-work-ring { --ring-depth: 14rem; position: relative; width: 9.5rem; height: 13rem; transform-style: preserve-3d; will-change: transform; }
+.about-work-ring-card { position: absolute; inset: 0; width: 9.5rem; height: 13rem; overflow: hidden; border-radius: .85rem; backface-visibility: hidden; }
+
+.contact-process-grid { position: relative; }
+.contact-process-item { position: relative; padding-left: 1.1rem; }
+.contact-process-node { position: absolute; top: 1.65rem; left: 0; width: .42rem; height: .42rem; border: 1px solid rgba(215,255,101,.7); border-radius: 50%; background: rgba(215,255,101,.18); box-shadow: 0 0 0 4px rgba(215,255,101,.055); }
+
+@media (min-width: 640px) {
+  .project-coverflow-heading { flex-direction: row; align-items: flex-end; }
+  .project-coverflow-stage { height: 25rem; margin-top: 1.75rem; }
+  .project-coverflow-card { height: 22rem; }
+  .editorial-archive-featured { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); grid-template-rows: repeat(2, minmax(0,1fr)); }
+  .editorial-archive-lead { grid-row: span 2; }
+  .editorial-archive-wall { columns: 2; }
+  .editorial-archive-copy { padding: 1.35rem; }
+}
+@media (min-width: 1024px) {
+  .editorial-archive-wall { columns: 3; column-gap: 1.25rem; margin-top: 1.5rem; }
+  .editorial-archive-wall .editorial-archive-card { margin-bottom: 1.25rem; }
+}
+@media (max-width: 639px) {
+  .project-coverflow { padding-top: 1.75rem; }
+  .project-coverflow-stage { height: 18rem; margin-top: 1rem; }
+  .project-coverflow-card { width: 76vw; height: 16rem; border-radius: 1.1rem; }
+  .project-coverflow-overlay { padding: 2.5rem 1rem 1rem; }
+  .project-coverflow-caption { align-items: flex-start; flex-direction: column; }
+  .about-work-ring-section { grid-template-columns: minmax(0,1fr); gap: .75rem; }
+  .about-work-ring-stage { height: 14rem; perspective: 760px; }
+  .about-work-ring { --ring-depth: 9.5rem; width: 6.8rem; height: 9.4rem; }
+  .about-work-ring-card { width: 6.8rem; height: 9.4rem; }
+  .contact-process-item { padding-left: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-coverflow-card, .project-coverflow-card img, .editorial-archive-card, .editorial-archive-media img { transition: none !important; }
+  .editorial-archive-card:hover { transform: none; }
+  .about-work-ring { transform: rotateY(-18deg); }
+}

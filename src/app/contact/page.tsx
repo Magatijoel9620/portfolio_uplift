@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LeadEnquiryForm from "@/components/LeadEnquiryForm";
+import SiteFooter from "@/components/SiteFooter";
+import ContactMotion from "@/components/ContactMotion";
 
 export const metadata: Metadata = {
   title: "Contact Hempon Group | Start a Project",
@@ -55,7 +57,7 @@ export default function ContactPage() {
                 <p className="mono text-[10px] uppercase tracking-[.18em] text-white/30">Founder correspondence</p>
                 <a href="mailto:magatijoel@gmail.com" className="ui-btn-text mt-2 inline-block text-base text-white/70">magatijoel@gmail.com ↗</a>
               </div>
-              <p className="max-w-sm text-xs leading-5 text-white/35">No WhatsApp or telephone contact is listed here because a verified business number has not been supplied.</p>
+              <p className="max-w-sm text-xs leading-5 text-white/35">For project enquiries, use the form or email above so the initial context stays together.</p>
             </div>
           </div>
 
@@ -63,6 +65,7 @@ export default function ContactPage() {
             <div className="mb-8">
               <p className="eyebrow">Tell us about it</p>
               <h2 className="display mt-3 text-3xl font-semibold md:text-4xl">A few useful details.</h2>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-white/45">A short outline is enough to begin. You do not need a finished specification, budget or technical plan to send an enquiry.</p>
             </div>
             <LeadEnquiryForm />
           </div>
@@ -77,19 +80,20 @@ export default function ContactPage() {
             <p className="mt-6 max-w-md text-sm leading-7 text-white/45">A good engagement starts with shared context. These are the principles that guide the first conversation and the work that may follow.</p>
             <Link href="/services" className="ui-btn-text mt-8 inline-flex border-b border-transparent pb-2 text-sm text-[#d7ff65]">Explore services ↗</Link>
           </div>
-          <div className="grid gap-0 sm:grid-cols-2">
+          <ContactMotion className="contact-process-grid grid gap-0 sm:grid-cols-2">
             {[
               ["Understand first", "We clarify the problem, intended users and constraints before recommending a build."],
               ["Scope in writing", "Deliverables, assumptions, dependencies and acceptance points should be clear before implementation."],
               ["Review as we go", "Important decisions and working outputs are reviewed at agreed checkpoints."],
               ["Plan the handover", "Deployment, documentation, ownership and post-launch support are addressed in the project scope."],
             ].map(([title, copy]) => (
-              <div key={title} className="border-t border-white/10 py-6 sm:px-6 sm:odd:pl-0 sm:even:border-l sm:even:border-white/10">
+              <div key={title} data-contact-reveal className="contact-process-item border-t border-white/10 py-6 sm:px-6 sm:odd:pl-0 sm:even:border-l sm:even:border-white/10">
+                <span aria-hidden="true" className="contact-process-node" />
                 <h3 className="mt-3 text-lg font-medium text-white">{title}</h3>
                 <p className="mt-2 max-w-sm text-sm leading-6 text-white/42">{copy}</p>
               </div>
             ))}
-          </div>
+          </ContactMotion>
         </div>
       </section>
 
@@ -104,7 +108,7 @@ export default function ContactPage() {
               <details key={faq.question} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-base font-medium text-white marker:hidden">
                   {faq.question}
-                  <span className="text-xl text-[#d7ff65] transition group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="text-xl text-[#d7ff65] transition group-open:rotate-45">+</span>
                 </summary>
                 <p className="max-w-3xl pt-4 text-sm leading-7 text-white/48">{faq.answer}</p>
               </details>
@@ -124,6 +128,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      <SiteFooter />
     </main>
   );
 }

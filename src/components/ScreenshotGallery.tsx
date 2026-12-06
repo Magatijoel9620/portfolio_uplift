@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getImageDimensions } from "@/lib/image-dimensions";
 
 type GalleryLayout = "masonry" | "carousel" | "grid";
 
@@ -98,10 +99,19 @@ export default function ScreenshotGallery({
         )}
       </div>
 
-      <div ref={carouselRef} className={galleryClass} aria-label={`${title} screenshots`}>
+      <div
+        ref={carouselRef}
+        className={galleryClass}
+        role={layout === "carousel" ? "region" : "group"}
+        aria-roledescription={layout === "carousel" ? "carousel" : undefined}
+        aria-label={`${title} screenshots`}
+      >
         {screenshots.map((src, index) => {
-          const ratio = index % 4 === 1 ? "aspect-[4/5]" : index % 4 === 2 ? "aspect-[5/4]" : "aspect-[4/3]";
-          const widthClass = layout === "carousel" ? "w-[82vw] shrink-0 snap-start sm:w-[58vw] lg:w-[42vw]" : "";
+          const dimensions = getImageDimensions(src);
+          const isPortrait = dimensions.height > dimensions.width;
+          const widthClass = layout === "carousel"
+            ? `shrink-0 snap-start ${isPortrait ? "w-[min(48vw,12rem)]" : "w-[82vw] sm:w-[58vw] lg:w-[42vw]"}`
+            : "";
           return (
             <button
               key={`${src}-${index}`}
@@ -110,11 +120,20 @@ export default function ScreenshotGallery({
                 openerRef.current = event.currentTarget;
                 setActive(index);
               }}
-              className={`group relative mb-4 block w-full overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#101213] text-left outline-none transition hover:-translate-y-1 hover:border-white/20 focus-visible:ring-2 focus-visible:ring-[#d7ff65]/70 ${layout === "masonry" ? "break-inside-avoid" : ""} ${widthClass}`}
+              className={`group relative mb-4 block ${layout === "carousel" ? "" : "w-full"} overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#101213] text-left outline-none transition hover:-translate-y-1 hover:border-white/20 focus-visible:ring-2 focus-visible:ring-[#d7ff65]/70 ${layout === "masonry" ? "break-inside-avoid" : ""} ${widthClass}`}
               aria-label={`Open ${title} screenshot ${index + 1} of ${screenshots.length}`}
             >
-              <div className={`relative w-full ${layout === "carousel" ? "aspect-[16/10]" : ratio}`}>
-                <Image src={src} alt={`${title} interface reference`} fill sizes={layout === "carousel" ? "(max-width: 640px) 82vw, 42vw" : "(max-width: 640px) 92vw, 30vw"} className="object-cover transition duration-700 group-hover:scale-[1.035]" />
+              <div
+                className="relative w-full overflow-hidden bg-[#090b0c]"
+                style={{ aspectRatio: `${dimensions.width} / ${dimensions.height}` }}
+              >
+                <Image
+                  src={src}
+                  alt={`${title} interface reference`}
+                  fill
+                  sizes={layout === "carousel" ? (isPortrait ? "192px" : "(max-width: 640px) 82vw, 42vw") : "(max-width: 640px) 92vw, 30vw"}
+                  className={`object-contain transition duration-700 ${layout === "carousel" ? "" : "group-hover:scale-[1.015]"}`}
+                />
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-black/15 to-transparent p-4 pt-14 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                   <span className="text-xs text-white/85">View full image</span>
                   <span aria-hidden="true" className="text-lg text-white/70">↗</span>

@@ -1,7 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
+import SiteFooter from "@/components/SiteFooter";
+import AboutWorkRing from "@/components/AboutWorkRing";
 
 export const revalidate = 0;
+
+export const metadata: Metadata = {
+  title: "About Magati Joel | Hempon.dev",
+  description: "Meet Magati Joel, a full-stack developer and IT solutions specialist building practical websites, business systems, mobile applications and digital tools.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Magati Joel | Hempon.dev",
+    description: "The person, experience and principles behind the work at Hempon.dev.",
+    url: "/about",
+    type: "profile",
+  },
+};
 
 const skillGroups = [
   {
@@ -179,7 +194,14 @@ export default function AboutPage() {
               </p>
             </article>
           </div>
+          <p className="mt-6 max-w-3xl border-l border-[var(--accent)]/45 pl-5 text-sm leading-7 text-white/55">
+            That combination shapes how I approach a project: understand the environment around the problem, make the experience clear for the people using it, and build on a foundation that can be maintained.
+          </p>
         </section>
+
+        <div className="mt-20 md:mt-24">
+          <AboutWorkRing />
+        </div>
 
         <section className="mt-20 md:mt-24" aria-labelledby="focus-heading">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -196,7 +218,8 @@ export default function AboutPage() {
           <div className="grid gap-3 sm:grid-cols-2">
             {focusAreas.map((item) => (
               <article key={item.title} className="group rounded-2xl border border-white/10 bg-white/[.02] p-6 transition hover:border-white/20 hover:bg-white/[.035] sm:p-7">
-                <div className="flex items-center justify-end">
+                <div className="flex items-center justify-between">
+                  <span aria-hidden="true" className="h-px w-8 bg-[var(--accent)]/55" />
                   <span aria-hidden="true" className="text-white/25 transition group-hover:translate-x-1 group-hover:text-[var(--accent)]">↗</span>
                 </div>
                 <h3 className="mt-7 text-lg font-semibold">{item.title}</h3>
@@ -278,6 +301,7 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
+      <SiteFooter />
     </>
   );
 }

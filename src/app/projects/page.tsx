@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ProjectArchive from "@/components/ProjectArchive";
+import ProjectCoverflow from "@/components/ProjectCoverflow";
 import { projects } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -25,7 +26,11 @@ export default function ProjectsPage() {
         </div>
       </header>
 
-      <section className="pt-9 md:pt-12" aria-label="Project discovery">
+      <div className="pt-9 md:pt-12">
+        <ProjectCoverflow />
+      </div>
+
+      <section className="pt-12 md:pt-16" aria-label="Project discovery">
         <ProjectArchive />
       </section>
 
