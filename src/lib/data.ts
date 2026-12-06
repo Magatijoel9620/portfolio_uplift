@@ -13,8 +13,14 @@ export type Project = {
   caseStudyUrl?: string;
   /** Honest portfolio classification; do not imply client delivery for concepts or starter kits. */
   classification?: string;
+  /** Normalized archive filter category; independent of the display classification. */
+  archiveCategory?: "Product" | "Client work" | "Automation" | "Starter" | "Concept" | "Company" | "Website";
   /** Short evidence/status note shown on the project detail page. */
   evidenceNote?: string;
+  /** Published YouTube walkthrough ID, when available. */
+  walkthroughVideoId?: string;
+  /** Human-readable title for the walkthrough. */
+  walkthroughTitle?: string;
   //repositoryUrl?: string;
 };
 
@@ -44,6 +50,7 @@ export const projects: Project[] = [
     slug: "landlord-ledger",
     title: "Landlord Ledger",
     classification: "Hempon product · Property management",
+    archiveCategory: "Product",
     evidenceNote: "Product profile, screenshots and release route are available on this portfolio.",
     description:
       "A modern property management application that helps landlords manage properties, units, tenants, rent, payments, arrears and financial records, while connecting landlords with prospective tenants through an integrated property marketplace.",
@@ -95,7 +102,10 @@ The application is built with Flutter and Supabase, combining a modern cross-pla
     slug: "farmora",
     title: "Farmora",
     classification: "Hempon product · Farm management",
+    archiveCategory: "Product",
     evidenceNote: "Product profile, screenshots and release route are available on this portfolio.",
+    walkthroughVideoId: "SiKJtO9A1YQ",
+    walkthroughTitle: "Farmora introduction",
     description:
       "A modern farm management application designed to help farm owners and managers manage livestock, inventory, sales, expenses, customers and day-to-day farm operations from one place.",
 
@@ -143,6 +153,7 @@ The application is built with Flutter and Supabase, combining a modern responsiv
     slug: "flutter-invoice-app",
     title: "InvoiceEasy",
     classification: "Hempon product · Business invoicing",
+    archiveCategory: "Product",
     evidenceNote: "Product profile, screenshots and release route are available on this portfolio.",
     description:
       "A cross-platform invoicing application for businesses to manage customers, products and services, invoices, full and partial payments, receipts and financial reports.",
@@ -168,28 +179,30 @@ The application is built with Flutter and Supabase, combining a modern responsiv
     //caseStudyUrl: "/invoice-easy",
     liveUrl: "/invoice-easy",
   },
- {
-slug: "civicforge",
-title: "CivicForge — Political Campaign Website Design",
-classification: "Website design concept · Demo",
-evidenceNote: "An independent concept and demo, not a deployed campaign-management system.",
-description:
-"A responsive website design concept for political candidates to introduce themselves, communicate their priorities, and share campaign updates.",
-longDescription:
- "CivicForge is a web design concept for political campaigns. It focuses on a professional candidate introduction, an easy-to-follow presentation of campaign priorities, public news and announcements, and clear ways for visitors to make contact or follow campaign channels. The responsive design keeps this information accessible on desktop and mobile without presenting the concept as a campaign-management application.",
-  imageUrl: "/election/election_landscape.png",
-  screenshots: ["/election/landscape.png"],
-  tags: [
+  {
+    slug: "civicforge",
+    title: "CivicForge — Political Campaign Website Design",
+    classification: "Website design concept · Demo",
+    archiveCategory: "Concept",
+    evidenceNote: "An independent concept and demo, not a deployed campaign-management system.",
+    description:
+    "A responsive website design concept for political candidates to introduce themselves, communicate their priorities, and share campaign updates.",
+    longDescription:
+    "CivicForge is a web design concept for political campaigns. It focuses on a professional candidate introduction, an easy-to-follow presentation of campaign priorities, public news and announcements, and clear ways for visitors to make contact or follow campaign channels. The responsive design keeps this information accessible on desktop and mobile without presenting the concept as a campaign-management application.",
+    imageUrl: "/election/election_landscape.png",
+    screenshots: ["/election/landscape.png"],
+    tags: [
     "Web Design",
     "Political Campaigns",
     "Responsive Design",
-  ],
-   // Add the live URL when the project is ready to showcase.
-  liveUrl: "https://campaign-demo-ke-ruddy.vercel.app/",
-},
+    ],
+    // Add the live URL when the project is ready to showcase.
+    liveUrl: "https://campaign-demo-ke-ruddy.vercel.app/",
+    },
   {
     slug: "building-devpilot-personal-productivity-app",
     classification: "Independent digital product · Web app",
+    archiveCategory: "Product",
     evidenceNote: "The public product experience is linked separately from this project record.",
 
     title: "DevPilot — Personal Productivity and Project Management App",
@@ -220,6 +233,7 @@ longDescription:
     slug: "clarity-solutions-digital-experience-concept",
     title: "Clarity Solutions — Digital Experience Concept",
     classification: "Unofficial design concept",
+    archiveCategory: "Concept",
     evidenceNote: "Created independently; not commissioned by or affiliated with Clarity Solutions.",
     description:
       "An unofficial creative concept exploring how Clarity Solutions could present its LED, digital signage and AV capabilities through a modern digital experience.",
@@ -240,7 +254,10 @@ longDescription:
     slug: "hempon-group-website",
     title: "HEMPON GROUP - Modern Digital Agency Website",
     classification: "Hempon Group · Company website",
+    archiveCategory: "Company",
     evidenceNote: "The live company website is linked as the public reference.",
+    walkthroughVideoId: "etgBSnB-rlE",
+    walkthroughTitle: "Hempon Group introduction",
     description:
       "A modern, fully responsive website for Hempon Group, designed to showcase its digital products, services, projects, and technology expertise through a polished and engaging user experience.",
     longDescription:
@@ -268,6 +285,7 @@ longDescription:
     slug: "kanyi-j-advocates-website",
     title: "KANYI J & COMPANY ADVOCATES - Law Firm Website Redesign",
     classification: "Client website · Professional services",
+    archiveCategory: "Client work",
     evidenceNote: "The firm public website is linked as the live reference.",
     description:
       "A modern, professional website redesign for Kanyi J & Company Advocates, focused on presenting the firm's services and professional identity through a responsive digital experience.",
@@ -300,6 +318,7 @@ longDescription:
     slug: "config-driven-logistics-website-starter-kit",
     title: "Logistics Website",
     classification: "Reusable website starter · Demo",
+    archiveCategory: "Starter",
     evidenceNote: "The shipment-tracking interface uses sample data, as described in the project brief.",
     description:
       "A production-ready logistics website starter kit featuring shipment tracking, fleet management, service coverage, and a modular configuration system.",
@@ -340,6 +359,7 @@ The project showcases scalable React architecture, reusable components, configur
     slug: "google-apps-script-automation",
     title: "Google Sheets Data Automation",
     classification: "Workflow automation",
+    archiveCategory: "Automation",
     evidenceNote: "The project description documents the spreadsheet automation workflow.",
     description:
       "An advanced Google Apps Script to automate the processing of Google Form data into structured summaries and dynamic charts.",
@@ -364,6 +384,7 @@ The project showcases scalable React architecture, reusable components, configur
     slug: "fintrack-ai",
     title: "FinAI — Business Finance & Inventory Platform",
     classification: "Hempon product · Business finance",
+    archiveCategory: "Product",
     evidenceNote: "This page describes the current business-finance product; older development articles retain their historical context.",
     description:
       "An AI-assisted business finance and inventory platform for tracking income, expenses, sales, stock, invoices, customer balances and business performance.",
@@ -390,6 +411,7 @@ The project showcases scalable React architecture, reusable components, configur
   slug: "church-website-django",
   title: "Church Blog Revival — Modern Church Website",
   classification: "Website project · Portfolio build",
+  archiveCategory: "Website",
   evidenceNote: "No public production URL is listed for this project.",
   description:
     "A modern, responsive church website combining a Next.js frontend with Django-powered content management, a dedicated blog, and an administrator-friendly publishing workflow.",
@@ -420,6 +442,7 @@ The project showcases scalable React architecture, reusable components, configur
     slug: "stayzen-accommodation-booking-app",
     title: "StayZen - Accommodation Booking App",
     classification: "Application concept · Portfolio build",
+    archiveCategory: "Concept",
     evidenceNote: "The project description identifies in-memory development data; no production booking service is claimed.",
     description:
       "A Next.js web application for finding and booking accommodations, with a user-facing app and an admin dashboard.",
@@ -439,6 +462,8 @@ The project showcases scalable React architecture, reusable components, configur
   },
   {
     slug: "foodie-app-firebase",
+    classification: "Application concept · Portfolio build",
+    archiveCategory: "Concept",
     title: "Foodie App (Firebase Edition)",
     description:
       "A Flutter-based mobile application for browsing restaurant menus and simulating a food order checkout process.",
@@ -458,6 +483,8 @@ The project showcases scalable React architecture, reusable components, configur
   },
   {
     slug: "flutter-expense-tracker",
+    classification: "Application concept · Portfolio build",
+    archiveCategory: "Concept",
     title: "Flutter Expense Tracker",
     description:
       "A mobile app to track daily expenses with a weekly summary and bar graph.",
@@ -477,6 +504,8 @@ The project showcases scalable React architecture, reusable components, configur
   },
   {
     slug: "ai-travel-planner",
+    classification: "Application concept · Portfolio build",
+    archiveCategory: "Concept",
     title: "AI Travel Planner",
     description:
       "A web app that generates personalized travel itineraries using generative AI.",
@@ -496,6 +525,8 @@ The project showcases scalable React architecture, reusable components, configur
   },
   {
     slug: "personal-portfolio",
+    classification: "Portfolio website · Personal build",
+    archiveCategory: "Website",
     title: "HEMPON GROUP - Professional Portfolio",
     description:
       "A modern portfolio website showcasing web development projects, digital solutions, and professional work by Hempon Group.",
@@ -525,6 +556,8 @@ The project showcases scalable React architecture, reusable components, configur
   },
   {
     slug: "real-time-chat-app",
+    classification: "Application concept · Portfolio build",
+    archiveCategory: "Concept",
     title: "Real-Time Chat App",
     description: "A real-time chat application using WebSockets and React.",
     longDescription:
@@ -546,6 +579,7 @@ The project showcases scalable React architecture, reusable components, configur
     slug: "multi-industry-business-starter-kit",
     title: "Corporate Business Website",
     classification: "Reusable website starter · Demo",
+    archiveCategory: "Starter",
     description:
       "A polished corporate website template with reusable sections, theme controls, responsive navigation, and configurable client content.",
     longDescription:
@@ -562,6 +596,8 @@ The project showcases scalable React architecture, reusable components, configur
   },
   {
     slug: "law-firm-website",
+    classification: "Industry website starter · Demo",
+    archiveCategory: "Starter",
     title: "Law Firm Website ",
     description:
       "A professional legal-services website featuring practice areas, attorneys, case results, consultation calls-to-action, and client-focused content.",
@@ -583,6 +619,8 @@ The project showcases scalable React architecture, reusable components, configur
   },
   {
     slug: "medical-clinic-website",
+    classification: "Industry website starter · Demo",
+    archiveCategory: "Starter",
     title: "Medical Clinic Website ",
     description:
       "A healthcare-focused website with departments, doctors, opening hours, insurance information, appointment calls-to-action, and patient resources.",
@@ -602,6 +640,8 @@ The project showcases scalable React architecture, reusable components, configur
   },
   {
     slug: "school-academy-website",
+    classification: "Industry website starter · Demo",
+    archiveCategory: "Starter",
     title: "School & Academy Website ",
     description:
       "An education website template for programs, admissions, faculty, events, student life, school information, and prospective-parent engagement.",
@@ -621,6 +661,8 @@ The project showcases scalable React architecture, reusable components, configur
   },
   {
     slug: "restaurant-website",
+    classification: "Industry website starter · Demo",
+    archiveCategory: "Starter",
     title: "Restaurant Website ",
     description:
       "A rich restaurant website with menu, specials, chef profile, gallery, opening hours, and table reservation sections.",
@@ -645,6 +687,8 @@ The project showcases scalable React architecture, reusable components, configur
   },
   {
     slug: "hotel-resort-website",
+    classification: "Industry website starter · Demo",
+    archiveCategory: "Starter",
     title: "Hotel & Resort Website ",
     description:
       "A hospitality website featuring rooms, amenities, nearby attractions, guest reviews, booking calls-to-action, and contact information.",
@@ -669,6 +713,8 @@ The project showcases scalable React architecture, reusable components, configur
   },
   {
     slug: "construction-company-website",
+    classification: "Industry website starter · Demo",
+    archiveCategory: "Starter",
     title: "Construction Company Website ",
     description:
       "A robust construction website showcasing projects, safety standards, equipment, industries served, and quote requests.",
@@ -693,6 +739,8 @@ The project showcases scalable React architecture, reusable components, configur
   },
   {
     slug: "real-estate-website",
+    classification: "Industry website starter · Demo",
+    archiveCategory: "Starter",
     title: "Real Estate Website ",
     description:
       "A modern property website with listings, advanced search, agent profiles, neighborhood guides, market statistics, and viewing requests.",
@@ -717,6 +765,8 @@ The project showcases scalable React architecture, reusable components, configur
   },
   {
     slug: "ecommerce-storefront",
+    classification: "Industry website starter · Demo",
+    archiveCategory: "Starter",
     title: "eCommerce Storefront ",
     description:
       "A responsive online-store template with products, categories, promotions, best sellers, shopping-focused calls-to-action, and customer support.",

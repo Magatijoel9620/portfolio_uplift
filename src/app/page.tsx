@@ -1,4 +1,5 @@
 import PortfolioHero from "@/components/PortfolioHero";
+import DisciplineMarquee from "@/components/DisciplineMarquee";
 import WorkSection from "@/components/WorkSection";
 import { About, Capabilities, Contact } from "@/components/ContentSections";
 import SiteFooter from "@/components/SiteFooter";
@@ -10,6 +11,7 @@ export default function Home() {
   return (
     <div id="page" className="grid-noise">
       <PortfolioHero />
+      <DisciplineMarquee />
       <WorkSection />
       <ServiceDiscovery />
       <AppShowcase />

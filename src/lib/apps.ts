@@ -12,6 +12,10 @@ export type AppDefinition = {
   guideUrl: string;
   features: string[];
   accent: string;
+  /** Published YouTube introduction or product walkthrough. */
+  walkthroughVideoId?: string;
+  walkthroughTitle?: string;
+  availabilityLabel: string;
 };
 
 export const apps: AppDefinition[] = [
@@ -37,6 +41,9 @@ export const apps: AppDefinition[] = [
       "Excel, PDF and printing workflows",
     ],
     accent: "Farm operations",
+    walkthroughVideoId: "SiKJtO9A1YQ",
+    walkthroughTitle: "Farmora introduction",
+    availabilityLabel: "Android download · Web app",
   },
   {
     slug: "invoice-easy",
@@ -59,6 +66,7 @@ export const apps: AppDefinition[] = [
       "Dashboard, invoice history and reports",
     ],
     accent: "Business invoicing",
+    availabilityLabel: "Android download",
   },
   {
     slug: "landlord-ledger",
@@ -82,6 +90,7 @@ export const apps: AppDefinition[] = [
       "Reports and analytics",
     ],
     accent: "Property operations",
+    availabilityLabel: "Android download · Web app",
   },
   {
   slug: "devpilot",
@@ -107,6 +116,7 @@ export const apps: AppDefinition[] = [
     "Responsive interface for desktop and mobile devices",
   ],
   accent: "Plan smarter. Build consistently. Keep every project moving.",
+  availabilityLabel: "Live web app",
 },
   {
   slug: "finai",
@@ -132,6 +142,7 @@ export const apps: AppDefinition[] = [
     "Mobile-friendly access and installation",
   ],
   accent: "Intelligent business finance",
+  availabilityLabel: "Live web app",
 },
   {
   slug: "civicforge",
@@ -154,6 +165,7 @@ export const apps: AppDefinition[] = [
     "Responsive layouts for mobile and desktop",
   ],
   accent: "A clear digital presence for political campaigns.",
+  availabilityLabel: "Design demo",
 },
 ];
 

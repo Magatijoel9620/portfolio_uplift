@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { AppDefinition } from "@/lib/apps";
+import VideoShowcase from "@/components/VideoShowcase";
 
 const guideSteps: Record<string, { title: string; body: string }[]> = {
   farmora: [
@@ -65,6 +66,13 @@ export default function AppGuidePage({ app }: { app: AppDefinition }) {
               : `A practical walkthrough for getting started with ${app.name} and making its core workflow part of your routine.`}
           </p>
         </header>
+
+        <VideoShowcase
+          title={`${app.name} guide walkthrough`}
+          description="Watch the product introduction or a practical walkthrough alongside the written guide. More chapter videos can be added as they are published."
+          videoId={app.walkthroughVideoId}
+          placeholderLabel={`${app.name} guide video coming soon`}
+        />
 
         <section className="mt-16 grid gap-3">
           {steps.map((step) => (
