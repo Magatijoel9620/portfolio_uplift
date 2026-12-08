@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { posts } from "@/lib/data";
 import { formatPostDate, getReadingTime, getPostSummary, sortPosts } from "@/lib/posts";
+import { getImageDimensions } from "@/lib/image-dimensions";
 import SiteFooter from "@/components/SiteFooter";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -149,6 +150,7 @@ export default async function PostPage({ params }: Props) {
   const olderPost = currentIndex < chronological.length - 1 ? chronological[currentIndex + 1] : undefined;
   const relatedPosts = chronological.filter((item) => item.slug !== slug && item.category === post.category).slice(0, 3);
   const readingTime = getReadingTime(post.content);
+  const coverDimensions = getImageDimensions(post.imageUrl);
 
   return (
     <main className="grid-noise min-h-screen pb-24 pt-28 md:pb-32 md:pt-36">
@@ -168,7 +170,10 @@ export default async function PostPage({ params }: Props) {
             </div>
           </header>
 
-          <div className="relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#101213] md:mt-14 md:rounded-[2rem]">
+          <div
+            className="relative mx-auto mt-10 max-w-5xl overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#101213] md:mt-14 md:rounded-[2rem]"
+            style={{ aspectRatio: `${coverDimensions.width} / ${coverDimensions.height}` }}
+          >
             <Image src={post.imageUrl} alt={`${post.title} cover`} fill priority sizes="(max-width: 1024px) 92vw, 80vw" className="object-cover" />
           </div>
 

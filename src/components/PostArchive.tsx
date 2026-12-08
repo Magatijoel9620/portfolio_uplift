@@ -7,10 +7,9 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { PostCategory } from "@/lib/data";
 import { formatPostDate, postCategories, type PostSummary } from "@/lib/posts";
+import { getImageDimensions } from "@/lib/image-dimensions";
 
 type Props = { posts: PostSummary[] };
-
-const imageRatios = ["aspect-[4/3]", "aspect-[5/4]", "aspect-[3/4]", "aspect-[16/10]", "aspect-square"];
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -83,36 +82,39 @@ export default function PostArchive({ posts }: Props) {
 
       {filteredPosts.length > 0 ? (
         <div className="project-masonry" aria-label="Insights articles">
-          {filteredPosts.map((post, index) => (
-            <article key={post.slug} className="project-masonry-item archive-post-card">
-              <Link href={`/posts/${post.slug}`} className="archive-project-card group">
-                <div className={`archive-project-media ${imageRatios[index % imageRatios.length]}`}>
-                  <Image
-                    src={post.imageUrl}
-                    alt={`${post.title} article cover`}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.045]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
-                  <span className="archive-project-category">{post.category}</span>
-                  <span aria-hidden="true" className="archive-project-open">↗</span>
-                </div>
-                <div className="px-1 pb-2 pt-4">
-                  <p className="mono text-[9px] uppercase tracking-[.13em] text-white/38">{formatPostDate(post.date)} <span className="px-1.5 text-white/20">·</span> {post.readingTime} min read</p>
-                  <h3 className="mt-2 text-lg font-medium leading-snug tracking-tight sm:text-xl">{post.title}</h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-white/45">{post.excerpt}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    <span className="archive-tag">{post.category}</span>
+          {filteredPosts.map((post) => {
+            const dimensions = getImageDimensions(post.imageUrl);
+            return (
+              <article key={post.slug} className="project-masonry-item archive-post-card">
+                <Link href={`/posts/${post.slug}`} className="archive-project-card group">
+                  <div className="archive-project-media" style={{ aspectRatio: `${dimensions.width} / ${dimensions.height}` }}>
+                    <Image
+                      src={post.imageUrl}
+                      alt={`${post.title} article cover`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.045]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
+                    <span className="archive-project-category">{post.category}</span>
+                    <span aria-hidden="true" className="archive-project-open">↗</span>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[10px] uppercase tracking-[.13em] text-white/35">
-                    <span>{post.readingTime} min read</span>
-                    <span className="text-white/60 transition-colors group-hover:text-[#d7ff65]">Read article ↗</span>
+                  <div className="px-1 pb-2 pt-4">
+                    <p className="mono text-[9px] uppercase tracking-[.13em] text-white/38">{formatPostDate(post.date)} <span className="px-1.5 text-white/20">·</span> {post.readingTime} min read</p>
+                    <h3 className="mt-2 text-lg font-medium leading-snug tracking-tight sm:text-xl">{post.title}</h3>
+                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-white/45">{post.excerpt}</p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      <span className="archive-tag">{post.category}</span>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[10px] uppercase tracking-[.13em] text-white/35">
+                      <span>{post.readingTime} min read</span>
+                      <span className="text-white/60 transition-colors group-hover:text-[#d7ff65]">Read article ↗</span>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            </article>
-          ))}
+                </Link>
+              </article>
+            );
+          })}
         </div>
       ) : (
         <div className="archive-empty">

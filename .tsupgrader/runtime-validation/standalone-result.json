@@ -1,0 +1,274 @@
+{
+  "planHash": "4c6798ce46763b2da2d063e516cb37f296ee0a4cbe0e7d5456f2d9fbcddf35ea",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-08T12:08:29.1865236Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 103949,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\n\u003E interactive-web@0.1.0 lint\n\u003E eslint\n\n\n/home/joel/WebstormProjects/portfolio_uplift/.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs\n    1:8   warning  \u0027crypto\u0027 is defined but never used               @typescript-eslint/no-unused-vars\n  214:10  warning  \u0027serializedToolInput\u0027 is defined but never used  @typescript-eslint/no-unused-vars\n  225:44  warning  \u0027toolInput\u0027 is defined but never used            @typescript-eslint/no-unused-vars\n  426:43  warning  \u0027payload\u0027 is defined but never used              @typescript-eslint/no-unused-vars\n\n\u2716 4 problems (0 errors, 4 warnings)\n\n",
+        "durationMs": 17190
+      },
+      {
+        "name": "typecheck",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 10720
+      },
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\n\u003E interactive-web@0.1.0 build\n\u003E next build\n\n\u25B2 Next.js 16.3.8 (Turbopack)\n\u2713 Running next.config.ts took 97ms\n\n  Creating an optimized production build ...\n\u2713 Compiled successfully in 3.0s\n  Running TypeScript ...\n  Finished TypeScript in 4.4s ...\n  Collecting page data using 7 workers ...\n  Generating static pages using 7 workers (0/90) ...\n  Generating static pages using 7 workers (22/90) \n  Generating static pages using 7 workers (44/90) \n  Generating static pages using 7 workers (67/90) \n\u2713 Generating static pages using 7 workers (90/90) in 2.6s\n  Finalizing page optimization ...\n\nRoute (app)\n\u250C \u25CB /\n\u251C \u25CB /_not-found\n\u251C \u0192 /about\n\u251C \u0192 /api/download/[slug]\n\u251C \u0192 /api/enquiry\n\u251C \u25CB /app_3/apps\n\u251C \u25CB /app_3/farmora\n\u251C \u25CB /app_3/farmora/download\n\u251C \u25CB /app_3/farmora/user-guide\n\u251C \u25CB /app_3/invoice-easy\n\u251C \u25CB /app_3/invoice-easy/download\n\u251C \u25CB /app_3/invoice-easy/user-guide\n\u251C \u25CB /app_3/landlord-ledger\n\u251C \u25CB /app_3/landlord-ledger/download\n\u251C \u25CB /app_3/landlord-ledger/user-guide\n\u251C \u25CB /apps\n\u251C \u25CB /civicforge\n\u251C \u25CB /civicforge/user-guide\n\u251C \u25CB /clarity-solution\n\u251C \u25CB /contact\n\u251C \u25CB /devpilot\n\u251C \u25CB /devpilot/user-guide\n\u251C \u25CB /farmora\n\u251C \u25CB /farmora/download\n\u251C \u25CB /farmora/user-guide\n\u251C \u25CB /finai\n\u251C \u25CB /finai/user-guide\n\u251C \u25CB /invoice-easy\n\u251C \u25CB /invoice-easy/download\n\u251C \u25CB /invoice-easy/user-guide\n\u251C \u25CB /landlord-ledger\n\u251C \u25CB /landlord-ledger/download\n\u251C \u25CB /landlord-ledger/user-guide\n\u251C \u25CB /posts\n\u251C   /posts/[slug]\n\u2502 \u251C \u25CF /posts/building-landlord-ledger-property-management-app\n\u2502 \u251C \u25CF /posts/building-farmora-farm-management-app\n\u2502 \u251C \u25CF /posts/building-devpilot-personal-productivity-and-project-management-app\n\u2502 \u2514 \u25CF [\u002B17 more paths]\n\u251C \u25CB /projects\n\u251C   /projects/[slug]\n\u2502 \u251C \u25CF /projects/landlord-ledger\n\u2502 \u251C \u25CF /projects/farmora\n\u2502 \u251C \u25CF /projects/flutter-invoice-app\n\u2502 \u2514 \u25CF [\u002B24 more paths]\n\u251C \u25CB /robots.txt\n\u251C \u25CB /services\n\u251C   /services/[slug]\n\u2502 \u251C \u25CF /services/website-development\n\u2502 \u251C \u25CF /services/custom-software\n\u2502 \u251C \u25CF /services/mobile-app-development\n\u2502 \u2514 \u25CF [\u002B3 more paths]\n\u2514 \u25CB /sitemap.xml\n\n\n\u25CB  (Static)   prerendered as static content\n\u25CF  (SSG)      prerendered as static HTML (uses generateStaticParams)\n\u0192  (Dynamic)  server-rendered on demand\n\n",
+        "durationMs": 16049
+      },
+      {
+        "name": "home-page-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022en\u0022\u003E\u003Chead\u003E\u003Cmeta charSet=\u0022utf-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022image\u0022 imageSrcSet=\u0022/_next/image?url=%2Fprofile.png\u0026amp;w=384\u0026amp;q=75 384w, /_next/image?url=%2Fprofile.png\u0026amp;w=640\u0026amp;q=75 640w, /_next/image?url=%2Fprofile.png\u0026amp;w=750\u0026amp;q=75 750w, /_next/image?url=%2Fprofile.png\u0026amp;w=828\u0026amp;q=75 828w, /_next/image?url=%2Fprofile.png\u0026amp;w=1080\u0026amp;q=75 1080w, /_next/image?url=%2Fprofile.png\u0026amp;w=1200\u0026amp;q=75 1200w, /_next/image?url=%2Fprofile.png\u0026amp;w=1920\u0026amp;q=75 1920w, /_next/image?url=%2Fprofile.png\u0026amp;w=2048\u0026amp;q=75 2048w, /_next/image?url=%2Fprofile.png\u0026amp;w=3840\u0026amp;q=75 3840w\u0022 imageSizes=\u0022(max-width:1024px) 88vw, 46vw\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022image\u0022 href=\u0022/logo/logo.svg\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/chunks/3j81lg8tulncl.css\u0022 data-precedence=\u0022next\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022 href=\u0022/_next/static/chunks/0jvhpaew_uadu.js\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/19mx3mg6lkumu.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/2lm6ee1ot3_cu.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/2z-e6jheq0ftu.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/turbopack-3p2q1qlgss65t.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/3iulo7b7hsks6.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/2hau_9f094jmo.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/2inprrrv61sz3.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1s5lsmc8j4wg7.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/37vb430nutc22.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1qeil65gvm9v9.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cmeta name=\u0022theme-color\u0022 content=\u0022#08090a\u0022/\u003E\u003Cmeta name=\u0022color-scheme\u0022 content=\u0022dark\u0022/\u003E\u003Ctitle\u003EHEMPON.DEV \u2014 Digital solutions, software \u0026amp; experiences\u003C/title\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Hempon Group designs and builds digital products, business systems, websites, mobile applications, automation and AI-powered experiences.\u0022/\u003E\u003Cmeta name=\u0022application-name\u0022 content=\u0022HEMPON.DEV\u0022/\u003E\u003Cmeta property=\u0022og:title\u0022 content=\u0022HEMPON.DEV \u2014 Digital solutions, software \u0026amp; experiences\u0022/\u003E\u003Cmeta property=\u0022og:description\u0022 content=\u0022Hempon Group designs and builds digital products, business systems, websites, mobile applications, automation and AI-powered experiences.\u0022/\u003E\u003Cmeta property=\u0022og:url\u0022 content=\u0022https://portfolio.hempongroup.co.ke\u0022/\u003E\u003Cmeta property=\u0022og:site_name\u0022 content=\u0022HEMPON.DEV\u0022/\u003E\u003Cmeta property=\u0022og:type\u0022 content=\u0022website\u0022/\u003E\u003Cmeta name=\u0022twitter:card\u0022 content=\u0022summary_large_image\u0022/\u003E\u003Cmeta name=\u0022twitter:title\u0022 content=\u0022HEMPON.DEV \u2014 Digital solutions, software \u0026amp; experiences\u0022/\u003E\u003Cmeta name=\u0022twitter:description\u0022 content=\u0022Hempon Group designs and builds digital products, business systems, websites, mobile applications, automation and AI-powered experiences.\u0022/\u003E\u003Clink rel=\u0022shortcut icon\u0022 href=\u0022/favicon-v2.ico\u0022/\u003E\u003Clink rel=\u0022icon\u0022 href=\u0022/favicon-v2.ico\u0022 type=\u0022image/x-icon\u0022/\u003E\u003Clink rel=\u0022apple-touch-icon\u0022 href=\u0022/favicon-v2.ico\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/0cz1d0mv5g_q7.js\u0022 noModule=\u0022\u0022\u003E\u003C/script\u003E\u003C/head\u003E\u003Cbody\u003E\u003Cdiv hidden=\u0022\u0022\u003E\u003C!--$--\u003E\u003C!--/$--\u003E\u003C/div\u003E\u003Ca class=\u0022skip-link\u0022 href=\u0022#main-content\u0022\u003ESkip to content\u003C/a\u003E\u003Cscript\u003E(self.__next_s=self.__next_s||[]).push([0,{\u0022type\u0022:\u0022application/ld\u002Bjson\u0022,\u0022children\u0022:\u0022{\\\u0022@context\\\u0022:\\\u0022https://schema.org\\\u0022,\\\u0022@type\\\u0022:\\\u0022Organization\\\u0022,\\\u0022name\\\u0022:\\\u0022Hempon Group\\\u0022,\\\u0022alternateName\\\u0022:\\\u0022HEMPON.DEV\\\u0022,\\\u0022url\\\u0022:\\\u0022https://portfolio.hempongroup.co.ke\\\u0022,\\\u0022email\\\u0022:\\\u0022hempongroup@gmail.com\\\u0022,\\\u0022sameAs\\\u0022:[\\\u0022https://www.instagram.com/hempongroup/\\\u0022,\\\u0022https://www.linkedin.com/in/joel-magati/\\\u0022,\\\u0022https://x.com/hempon_group\\\u0022,\\\u0022https://www.tiktok.com/@hempon.digital.so\\\u0022]}\u0022,\u0022id\u0022:\u0022hempon-organization-schema\u0022}])\u003C/script\u003E\u003Cdiv aria-hidden=\u0022true\u0022 class=\u0022pointer-events-none fixed left-0 top-0 z-40 hidden h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/10 blur-3xl md:block\u0022 style=\u0022transform:translateX(-200px) translateY(-200px)\u0022\u003E\u003C/div\u003E\u003Cdiv aria-hidden=\u0022true\u0022 class=\u0022pointer-events-none fixed left-0 top-0 z-40 hidden h-2 w-2 -translate-x-1/2 -translate-y\n\u2026[truncated]",
+        "durationMs": 1416
+      },
+      {
+        "name": "about-page-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022en\u0022\u003E\u003Chead\u003E\u003Cmeta charSet=\u0022utf-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022image\u0022 imageSrcSet=\u0022/_next/image?url=%2Fprofile.png\u0026amp;w=256\u0026amp;q=75 256w, /_next/image?url=%2Fprofile.png\u0026amp;w=384\u0026amp;q=75 384w, /_next/image?url=%2Fprofile.png\u0026amp;w=640\u0026amp;q=75 640w, /_next/image?url=%2Fprofile.png\u0026amp;w=750\u0026amp;q=75 750w, /_next/image?url=%2Fprofile.png\u0026amp;w=828\u0026amp;q=75 828w, /_next/image?url=%2Fprofile.png\u0026amp;w=1080\u0026amp;q=75 1080w, /_next/image?url=%2Fprofile.png\u0026amp;w=1200\u0026amp;q=75 1200w, /_next/image?url=%2Fprofile.png\u0026amp;w=1920\u0026amp;q=75 1920w, /_next/image?url=%2Fprofile.png\u0026amp;w=2048\u0026amp;q=75 2048w, /_next/image?url=%2Fprofile.png\u0026amp;w=3840\u0026amp;q=75 3840w\u0022 imageSizes=\u0022(max-width: 767px) 72vw, (max-width: 1023px) 38vw, 420px\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/chunks/3j81lg8tulncl.css\u0022 data-precedence=\u0022next\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022 href=\u0022/_next/static/chunks/0jvhpaew_uadu.js\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/19mx3mg6lkumu.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/2lm6ee1ot3_cu.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/2z-e6jheq0ftu.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/turbopack-3p2q1qlgss65t.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/3iulo7b7hsks6.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/2hau_9f094jmo.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/2inprrrv61sz3.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/0w3j-v3a66x9m.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/37vb430nutc22.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1qeil65gvm9v9.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cmeta name=\u0022theme-color\u0022 content=\u0022#08090a\u0022/\u003E\u003Cmeta name=\u0022color-scheme\u0022 content=\u0022dark\u0022/\u003E\u003Ctitle\u003EHEMPON.DEV | About Magati Joel | Hempon.dev\u003C/title\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Meet Magati Joel, a full-stack developer and IT solutions specialist building practical websites, business systems, mobile applications and digital tools.\u0022/\u003E\u003Cmeta name=\u0022application-name\u0022 content=\u0022HEMPON.DEV\u0022/\u003E\u003Clink rel=\u0022canonical\u0022 href=\u0022https://portfolio.hempongroup.co.ke/about\u0022/\u003E\u003Cmeta property=\u0022og:title\u0022 content=\u0022About Magati Joel | Hempon.dev\u0022/\u003E\u003Cmeta property=\u0022og:description\u0022 content=\u0022The person, experience and principles behind the work at Hempon.dev.\u0022/\u003E\u003Cmeta property=\u0022og:url\u0022 content=\u0022https://portfolio.hempongroup.co.ke/about\u0022/\u003E\u003Cmeta property=\u0022og:type\u0022 content=\u0022profile\u0022/\u003E\u003Cmeta name=\u0022twitter:card\u0022 content=\u0022summary_large_image\u0022/\u003E\u003Cmeta name=\u0022twitter:title\u0022 content=\u0022HEMPON.DEV \u2014 Digital solutions, software \u0026amp; experiences\u0022/\u003E\u003Cmeta name=\u0022twitter:description\u0022 content=\u0022Hempon Group designs and builds digital products, business systems, websites, mobile applications, automation and AI-powered experiences.\u0022/\u003E\u003Clink rel=\u0022shortcut icon\u0022 href=\u0022/favicon-v2.ico\u0022/\u003E\u003Clink rel=\u0022icon\u0022 href=\u0022/favicon-v2.ico\u0022 type=\u0022image/x-icon\u0022/\u003E\u003Clink rel=\u0022apple-touch-icon\u0022 href=\u0022/favicon-v2.ico\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/0cz1d0mv5g_q7.js\u0022 noModule=\u0022\u0022\u003E\u003C/script\u003E\u003C/head\u003E\u003Cbody\u003E\u003Cdiv hidden=\u0022\u0022\u003E\u003C!--$--\u003E\u003C!--/$--\u003E\u003C/div\u003E\u003Ca class=\u0022skip-link\u0022 href=\u0022#main-content\u0022\u003ESkip to content\u003C/a\u003E\u003Cscript\u003E(self.__next_s=self.__next_s||[]).push([0,{\u0022type\u0022:\u0022application/ld\u002Bjson\u0022,\u0022children\u0022:\u0022{\\\u0022@context\\\u0022:\\\u0022https://schema.org\\\u0022,\\\u0022@type\\\u0022:\\\u0022Organization\\\u0022,\\\u0022name\\\u0022:\\\u0022Hempon Group\\\u0022,\\\u0022alternateName\\\u0022:\\\u0022HEMPON.DEV\\\u0022,\\\u0022url\\\u0022:\\\u0022https://portfolio.hempongroup.co.ke\\\u0022,\\\u0022email\\\u0022:\\\u0022hempongroup@gmail.com\\\u0022,\\\u0022sameAs\\\u0022:[\\\u0022https://www.instagram.com/hempongroup/\\\u0022,\\\u0022https://www.linkedin.com/in/joel-magati/\\\u0022,\\\u0022https://x.com/hempon_group\\\u0022,\\\u0022https://www.tiktok.com/@hempon.digital.so\\\u0022]}\u0022,\u0022id\u0022:\u0022hempon-organization-schema\u0022}])\u003C/script\u003E\u003Cdiv aria-hidden=\u0022true\u0022 class=\u0022pointer-events-none fixed left-0 top-0 z-40 hidden h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/10 blur-3xl md:block\u0022 style=\u0022transform:translateX(-200px) translateY(-200px)\u0022\u003E\u003C/div\u003E\u003Cdiv aria-hidden=\u0022true\u0022 class=\u0022pointer-events-none fixed left-0 top-0 z-40 hidden h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_\n\u2026[truncated]",
+        "durationMs": 1355
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\n\u003E interactive-web@0.1.0 test\n\u003E node --test\n\nTAP version 13\n# Subtest: About renders the skills marquee and project work ring\nok 1 - About renders the skills marquee and project work ring\n  ---\n  duration_ms: 1004.786391\n  type: \u0027test\u0027\n  ...\n# Subtest: Insights archive uses varied source image proportions\nok 2 - Insights archive uses varied source image proportions\n  ---\n  duration_ms: 68.611007\n  type: \u0027test\u0027\n  ...\n# Subtest: project, product, service, and contact journeys render\nok 3 - project, product, service, and contact journeys render\n  ---\n  duration_ms: 92.907016\n  type: \u0027test\u0027\n  ...\n# Subtest: enquiry endpoint rejects invalid input without sending email\nok 4 - enquiry endpoint rejects invalid input without sending email\n  ---\n  duration_ms: 49.223099\n  type: \u0027test\u0027\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 6431.083852\n",
+        "durationMs": 6647,
+        "testResults": {
+          "testFramework": "unknown",
+          "runnerDetectedFrom": "none",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "/usr/bin/npm",
+        "args": [
+          "ci"
+        ],
+        "cwd": "/home/joel/WebstormProjects/portfolio_uplift",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/usr/bin/node",
+        "nodeVersion": "v22.23.5",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/bin/npm",
+        "packageManagerVersion": "10.9.9",
+        "cleanup": {
+          "RootProcessId": 312890,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "lint",
+        "resolvedExecutable": "/usr/bin/npm",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "/home/joel/WebstormProjects/portfolio_uplift",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/usr/bin/node",
+        "nodeVersion": "v22.23.5",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/bin/npm",
+        "packageManagerVersion": "10.9.9",
+        "cleanup": {
+          "RootProcessId": 315305,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "typecheck",
+        "resolvedExecutable": "/usr/bin/npx",
+        "args": [
+          "tsc",
+          "--noEmit"
+        ],
+        "cwd": "/home/joel/WebstormProjects/portfolio_uplift",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 315603,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "/usr/bin/npm",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "/home/joel/WebstormProjects/portfolio_uplift",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/usr/bin/node",
+        "nodeVersion": "v22.23.5",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/bin/npm",
+        "packageManagerVersion": "10.9.9",
+        "cleanup": {
+          "RootProcessId": 315804,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "home-page-200",
+        "resolvedExecutable": "/usr/bin/npm",
+        "args": [
+          "run",
+          "start",
+          "--",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "3110"
+        ],
+        "cwd": "/home/joel/WebstormProjects/portfolio_uplift",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/usr/bin/node",
+        "nodeVersion": "v22.23.5",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/bin/npm",
+        "packageManagerVersion": "10.9.9",
+        "cleanup": {
+          "RootProcessId": 316324,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "about-page-200",
+        "resolvedExecutable": "/usr/bin/npm",
+        "args": [
+          "run",
+          "start",
+          "--",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "3110"
+        ],
+        "cwd": "/home/joel/WebstormProjects/portfolio_uplift",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/usr/bin/node",
+        "nodeVersion": "v22.23.5",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/bin/npm",
+        "packageManagerVersion": "10.9.9",
+        "cleanup": {
+          "RootProcessId": 316383,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "/usr/bin/npm",
+        "args": [
+          "test"
+        ],
+        "cwd": "/home/joel/WebstormProjects/portfolio_uplift",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/usr/bin/node",
+        "nodeVersion": "v22.23.5",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/bin/npm",
+        "packageManagerVersion": "10.9.9",
+        "cleanup": {
+          "RootProcessId": 316429,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

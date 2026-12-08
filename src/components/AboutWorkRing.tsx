@@ -89,7 +89,7 @@ export default function AboutWorkRing() {
                     src={project.imageUrl}
                     alt=""
                     fill
-                    sizes="(max-width: 639px) 128px, (max-width: 1023px) 168px, 192px"
+                    sizes="(max-width: 767px) 192px, 240px"
                     className="about-work-ring-image"
                   />
                 </div>
