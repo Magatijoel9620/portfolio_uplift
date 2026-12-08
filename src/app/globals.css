@@ -697,20 +697,20 @@ html{scroll-padding-top:6.5rem}body{min-width:320px}a,button,input,select,textar
 
 /* About uplift — restore the full-image 3D work ring treatment */
 .about-work-ring-section { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: 2.5rem; overflow: hidden; border-block: 1px solid rgba(255,255,255,.08); padding: 3rem 0; }
-.about-work-ring-stage { position: relative; display: grid; min-width: 0; height: 25rem; place-items: center; perspective: 1250px; isolation: isolate; }
+.about-work-ring-stage { position: relative; display: grid; min-width: 0; height: 22rem; place-items: center; perspective: 1250px; isolation: isolate; }
 .about-work-ring-stage::before { position: absolute; width: min(78%,25rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle,rgba(215,255,101,.085),rgba(215,255,101,.018) 48%,transparent 72%); content: ""; pointer-events: none; }
-.about-work-ring { --ring-depth: 16.5rem; position: relative; width: 12rem; height: 16rem; transform-style: preserve-3d; will-change: transform; }
-.about-work-ring-card { position: absolute; inset: 0; width: 12rem; height: 16rem; overflow: hidden; border: 1px solid rgba(255,255,255,.15); border-radius: 1rem; background: #101213; backface-visibility: hidden; box-shadow: 0 18px 55px rgba(0,0,0,.34); }
+.about-work-ring { --ring-depth: 16.5rem; position: relative; width: 15rem; height: 10.5rem; transform-style: preserve-3d; will-change: transform; }
+.about-work-ring-card { position: absolute; inset: 0; width: 15rem; height: 10.5rem; overflow: hidden; border: 1px solid rgba(255,255,255,.15); border-radius: 1rem; background: #101213; backface-visibility: hidden; box-shadow: 0 18px 55px rgba(0,0,0,.34); }
 .about-work-ring-card-inner { position: relative; display: flex; width: 100%; height: 100%; flex-direction: column; overflow: hidden; border-radius: inherit; background: linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.008)); }
-.about-work-ring-media { position: relative; flex: 1 1 auto; min-height: 0; margin: .45rem .45rem 0; overflow: hidden; border-radius: .65rem; background: radial-gradient(circle at 50% 42%,rgba(255,255,255,.075),rgba(255,255,255,.018) 72%); }
-.about-work-ring-image { object-fit: contain; object-position: center; padding: .35rem; }
-.about-work-ring-caption { position: relative; flex: 0 0 auto; padding: .8rem .75rem .9rem; background: linear-gradient(180deg,rgba(16,18,19,.72),#101213 35%); }
+.about-work-ring-media { position: relative; flex: 1 1 auto; min-height: 0; margin: .4rem .4rem 0; overflow: hidden; border-radius: .65rem; background: radial-gradient(circle at 50% 42%,rgba(255,255,255,.075),rgba(255,255,255,.018) 72%); }
+.about-work-ring-image { object-fit: cover; object-position: center; }
+.about-work-ring-caption { position: relative; flex: 0 0 auto; padding: .55rem .75rem .65rem; background: linear-gradient(180deg,rgba(16,18,19,.72),#101213 35%); }
 .about-work-ring-caption::before { position: absolute; top: 0; left: .75rem; width: 1.5rem; height: 1px; background: rgba(215,255,101,.65); content: ""; }
 .about-work-ring-caption span { display: block; overflow: hidden; color: rgba(255,255,255,.84); font-size: .65rem; font-weight: 550; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
 
 @media (min-width: 1024px) {
   .about-work-ring-section { gap: 3rem; padding-block: 3.5rem; }
-  .about-work-ring-stage { height: 27rem; }
+  .about-work-ring-stage { height: 22rem; }
 }
 @media (max-width: 900px) {
   .about-hero-grid { grid-template-columns: minmax(0,1.15fr) minmax(210px,.85fr); gap: 2rem; }
@@ -729,10 +729,10 @@ html{scroll-padding-top:6.5rem}body{min-width:320px}a,button,input,select,textar
   .skills-marquee-viewport { margin-inline: -.25rem; }
   .about-work-ring-section { grid-template-columns: minmax(0,1fr); gap: .5rem; padding-block: 2rem; }
   .about-work-ring-stage { height: 19rem; perspective: 900px; }
-  .about-work-ring { --ring-depth: 11rem; width: 8rem; height: 11rem; }
-  .about-work-ring-card { width: 8rem; height: 11rem; border-radius: .85rem; }
-  .about-work-ring-media { margin: .35rem .35rem 0; }
-  .about-work-ring-caption { padding: .65rem .6rem .7rem; }
+  .about-work-ring { --ring-depth: 11rem; width: 12rem; height: 8.5rem; }
+  .about-work-ring-card { width: 12rem; height: 8.5rem; border-radius: .85rem; }
+  .about-work-ring-media { margin: .3rem .3rem 0; }
+  .about-work-ring-caption { padding: .45rem .6rem .55rem; }
   .about-work-ring-caption span { font-size: .58rem; }
 }
 @media (max-width: 420px) {
