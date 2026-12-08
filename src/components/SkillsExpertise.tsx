@@ -1,75 +1,78 @@
-"use client";
-
-import { useLayoutEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
-
 const skillGroups = [
   {
     number: "01",
     title: "Frontend & Web",
     description: "Building responsive, accessible interfaces and web experiences.",
-    skills: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "SvelteKit"],
+    direction: "forward",
+    skills: [
+      { name: "React", mark: "⚛", tone: "react" },
+      { name: "Next.js", mark: "N", tone: "next" },
+      { name: "TypeScript", mark: "TS", tone: "typescript" },
+      { name: "JavaScript", mark: "JS", tone: "javascript" },
+      { name: "Tailwind CSS", mark: "≋", tone: "tailwind" },
+      { name: "SvelteKit", mark: "S", tone: "svelte" },
+    ],
   },
   {
     number: "02",
     title: "Backend & Data",
     description: "Connecting applications, services and the data behind them.",
-    skills: ["Node.js", "Python", "Django", "REST APIs", "GraphQL", "PostgreSQL"],
+    direction: "reverse",
+    skills: [
+      { name: "Node.js", mark: "JS", tone: "node" },
+      { name: "Python", mark: "Py", tone: "python" },
+      { name: "Django", mark: "Dj", tone: "django" },
+      { name: "REST APIs", mark: "API", tone: "api" },
+      { name: "GraphQL", mark: "◇", tone: "graphql" },
+      { name: "PostgreSQL", mark: "PG", tone: "postgres" },
+    ],
   },
   {
     number: "03",
     title: "Mobile & Automation",
     description: "Creating practical tools that simplify work across devices and workflows.",
-    skills: ["Flutter", "Google Apps Script", "AI Integration", "Data Automation"],
+    direction: "forward",
+    skills: [
+      { name: "Flutter", mark: "F", tone: "flutter" },
+      { name: "Google Apps Script", mark: "G", tone: "google" },
+      { name: "AI Integration", mark: "AI", tone: "ai" },
+      { name: "Data Automation", mark: "↗", tone: "automation" },
+    ],
   },
   {
     number: "04",
     title: "Tools & Design",
     description: "Working across implementation, collaboration and product experience.",
-    skills: ["Docker", "Git", "Figma", "UI/UX"],
+    direction: "reverse",
+    skills: [
+      { name: "Docker", mark: "▰", tone: "docker" },
+      { name: "Git", mark: "⌘", tone: "git" },
+      { name: "Figma", mark: "◉", tone: "figma" },
+      { name: "UI/UX", mark: "✳", tone: "design" },
+    ],
   },
 ];
 
-export default function SkillsExpertise() {
-  const sectionRef = useRef<HTMLElement>(null);
+type Skill = (typeof skillGroups)[number]["skills"][number];
 
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const cards = section.querySelectorAll<HTMLElement>(".skills-expertise-card");
-      gsap.fromTo(
-        cards,
-        { autoAlpha: 0, y: 28 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.75,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 82%",
-            once: true,
-          },
-        },
-      );
-    });
-
-    return () => media.revert();
-  }, []);
-
+function SkillItems({ skills }: { skills: readonly Skill[] }) {
   return (
-    <section
-      ref={sectionRef}
-      className="skills-expertise-section mt-20 md:mt-24"
-      aria-labelledby="skills-heading"
-    >
+    <div className="skills-marquee-group">
+      {skills.map((skill) => (
+        <span className="skills-marquee-item" key={skill.name}>
+          <span className={`skills-marquee-icon skills-marquee-icon-${skill.tone}`} aria-hidden="true">
+            {skill.mark}
+          </span>
+          <span>{skill.name}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export default function SkillsExpertise() {
+  return (
+    <section className="skills-expertise-section mt-20 md:mt-24" aria-labelledby="skills-heading">
       <div className="skills-expertise-heading mb-8 max-w-2xl">
         <p className="eyebrow">Tools I work with</p>
         <h2 id="skills-heading" className="display mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -81,21 +84,37 @@ export default function SkillsExpertise() {
         </p>
       </div>
 
-      <div className="skills-expertise-grid">
+      <div className="skills-marquee-list">
         {skillGroups.map((group) => (
-          <article key={group.number} className="skills-expertise-card">
-            <div className="skills-expertise-card-top">
+          <section className="skills-marquee-row" key={group.number} aria-label={group.title}>
+            <div className="skills-marquee-copy">
               <span className="skills-expertise-number">{group.number}</span>
-              <span aria-hidden="true" className="skills-expertise-mark" />
+              <div>
+                <h3 className="skills-expertise-title">{group.title}</h3>
+                <p className="skills-expertise-description">{group.description}</p>
+              </div>
             </div>
-            <h3 className="skills-expertise-title">{group.title}</h3>
-            <p className="skills-expertise-description">{group.description}</p>
-            <div className="skills-expertise-tags" aria-label={`${group.title} technologies`}>
-              {group.skills.map((skill) => (
-                <span key={skill} className="skills-expertise-tag">{skill}</span>
-              ))}
+            <div
+              className={`skills-marquee-viewport skills-marquee-${group.direction}`}
+              role="group"
+              aria-label={`${group.title} technologies. Focus this area to pause its movement.`}
+              tabIndex={0}
+            >
+              <div className="skills-marquee-track">
+                <SkillItems skills={group.skills} />
+                <div className="skills-marquee-group" aria-hidden="true">
+                  {group.skills.map((skill) => (
+                    <span className="skills-marquee-item" key={skill.name}>
+                      <span className={`skills-marquee-icon skills-marquee-icon-${skill.tone}`}>
+                        {skill.mark}
+                      </span>
+                      <span>{skill.name}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-          </article>
+          </section>
         ))}
       </div>
     </section>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import SiteFooter from "@/components/SiteFooter";
 import AboutWorkRing from "@/components/AboutWorkRing";
+import SkillsExpertise from "@/components/SkillsExpertise";
 
 export const revalidate = 0;
 
@@ -17,29 +18,6 @@ export const metadata: Metadata = {
     type: "profile",
   },
 };
-
-const skillGroups = [
-  {
-    title: "Frontend & Web",
-    description: "Building responsive, accessible interfaces and web experiences.",
-    skills: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "SvelteKit"],
-  },
-  {
-    title: "Backend & Data",
-    description: "Connecting applications, services and the data behind them.",
-    skills: ["Node.js", "Python", "Django", "REST APIs", "GraphQL", "PostgreSQL"],
-  },
-  {
-    title: "Mobile & Automation",
-    description: "Creating practical tools that simplify work across devices and workflows.",
-    skills: ["Flutter", "Google Apps Script", "AI Integration", "Data Automation"],
-  },
-  {
-    title: "Tools & Design",
-    description: "Working across implementation, collaboration and product experience.",
-    skills: ["Docker", "Git", "Figma", "UI/UX"],
-  },
-];
 
 const focusAreas = [
   {
@@ -247,36 +225,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="mt-20 md:mt-24" aria-labelledby="skills-heading">
-          <div className="mb-8 max-w-2xl">
-            <p className="eyebrow">Tools I work with</p>
-            <h2 id="skills-heading" className="display mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Skills &amp; expertise<span className="accent">.</span>
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-white/55">
-              Technologies are tools, not the destination. I keep learning and choose the stack
-              that best fits the product, its users and its operating needs.
-            </p>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {skillGroups.map((group) => (
-              <article key={group.title} className="rounded-2xl border border-white/10 bg-white/[.02] p-5 sm:p-6">
-                <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--accent)]/75" />
-                  <h3 className="font-semibold">{group.title}</h3>
-                </div>
-                <p className="mt-2 text-xs leading-5 text-white/45">{group.description}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <span key={skill} className="rounded-full border border-white/10 bg-white/[.035] px-3 py-1.5 text-xs text-white/70">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <SkillsExpertise />
 
         <section className="mt-20 overflow-hidden rounded-[2rem] border border-[var(--accent)]/20 bg-[linear-gradient(120deg,rgba(215,255,101,.09),rgba(255,255,255,.025)_55%)] p-7 text-center sm:p-10 md:mt-24">
           <p className="eyebrow">Available for selected projects</p>
