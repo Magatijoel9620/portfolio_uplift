@@ -508,57 +508,264 @@ html{scroll-padding-top:6.5rem}body{min-width:320px}a,button,input,select,textar
   .about-work-ring { transform: rotateY(-18deg); }
 }
 
-/* About — icon-led Skills & Expertise marquee */
+
+/* About uplift — editorial hero */
+.about-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.4rem, 3.5vw, 3.25rem);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 2rem;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(215,255,101,.095), transparent 26rem),
+    linear-gradient(135deg, rgba(255,255,255,.035), rgba(255,255,255,.012) 58%);
+}
+.about-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+  background-size: 64px 64px;
+  content: "";
+  opacity: .38;
+  mask-image: linear-gradient(90deg, black, transparent 78%);
+  pointer-events: none;
+}
+.about-hero-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.about-hero-index,
+.about-hero-location {
+  color: rgba(255,255,255,.43);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: .65rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.about-hero-location { display: inline-flex; align-items: center; gap: .55rem; letter-spacing: .08em; }
+.about-hero-location > span { width: .42rem; height: .42rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px rgba(215,255,101,.48); }
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-top: clamp(2.5rem, 6vw, 5.5rem);
+}
+.about-hero-copy { min-width: 0; }
+.about-hero-title {
+  max-width: 10ch;
+  margin-top: 1rem;
+  color: rgba(255,255,255,.97);
+  font-size: clamp(4rem, 8.6vw, 8.25rem);
+  font-weight: 650;
+  line-height: .88;
+  letter-spacing: -.085em;
+  text-wrap: balance;
+}
+.about-hero-role {
+  margin-top: 1.6rem;
+  color: var(--accent);
+  font-size: clamp(.92rem, 1.35vw, 1.12rem);
+  font-weight: 550;
+  letter-spacing: -.02em;
+}
+.about-hero-role span { padding-inline: .25rem; color: rgba(215,255,101,.55); }
+.about-hero-description {
+  display: grid;
+  gap: .85rem;
+  max-width: 44rem;
+  margin-top: 1.4rem;
+  color: rgba(255,255,255,.62);
+  font-size: .9rem;
+  line-height: 1.85;
+}
+.about-hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.8rem; }
+.about-hero-visual { position: relative; width: 100%; max-width: 26rem; justify-self: end; }
+.about-hero-visual::before {
+  position: absolute;
+  inset: 9% -8% -7% 12%;
+  border: 1px solid rgba(215,255,101,.22);
+  border-radius: 1.7rem;
+  content: "";
+  transform: rotate(5deg);
+}
+.about-hero-portrait-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 1.5rem;
+  background: #141819;
+  box-shadow: 0 28px 80px rgba(0,0,0,.38);
+}
+.about-hero-portrait-frame::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(8,9,10,.38));
+  content: "";
+  pointer-events: none;
+}
+.about-hero-portrait-image { object-fit: cover; object-position: center 35%; transition: transform .8s cubic-bezier(.2,.75,.25,1); }
+.about-hero-visual:hover .about-hero-portrait-image { transform: scale(1.035); }
+.about-hero-portrait-index {
+  position: absolute;
+  z-index: 1;
+  right: 1rem;
+  bottom: 1rem;
+  color: rgba(255,255,255,.75);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: .65rem;
+  letter-spacing: .15em;
+}
+.about-hero-caption { display: flex; align-items: center; gap: .8rem; margin: 1.2rem .25rem 0; }
+.about-hero-caption-line { width: 2rem; height: 1px; background: var(--accent); }
+.about-hero-caption > div { display: grid; gap: .2rem; }
+.about-hero-caption-label { color: rgba(255,255,255,.38); font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; }
+.about-hero-caption-value { color: rgba(255,255,255,.78); font-size: .78rem; }
+
+/* About uplift — icon-led skills marquee */
 .skills-marquee-list { display: grid; gap: .8rem; }
-.skills-marquee-row { display: grid; grid-template-columns: minmax(13rem, .72fr) minmax(0, 1.8fr); align-items: center; gap: 1.25rem; min-width: 0; padding: 1.15rem 0; border-top: 1px solid rgba(255,255,255,.085); }
-.skills-marquee-copy { display: flex; align-items: flex-start; gap: .85rem; min-width: 0; }
-.skills-marquee-copy .skills-expertise-number { flex: 0 0 auto; padding-top: .15rem; }
-.skills-marquee-copy .skills-expertise-description { min-height: 0; margin-top: .35rem; }
-.skills-marquee-viewport { position: relative; min-width: 0; overflow: hidden; outline: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-.skills-marquee-viewport:focus-visible { border-radius: .8rem; outline: 1px solid rgba(215,255,101,.55); outline-offset: 5px; }
-.skills-marquee-track { display: flex; width: max-content; will-change: transform; animation: skills-marquee-forward 32s linear infinite; }
-.skills-marquee-group { display: flex; width: max-content; flex: 0 0 auto; align-items: center; gap: .65rem; padding-right: .65rem; }
-.skills-marquee-reverse .skills-marquee-track { animation-name: skills-marquee-reverse; }
+.skills-marquee-row {
+  display: grid;
+  grid-template-columns: minmax(205px, .72fr) minmax(0, 1.65fr);
+  align-items: center;
+  gap: 1.25rem;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1.05rem 0;
+  border-block-start: 1px solid rgba(255,255,255,.085);
+}
+.skills-marquee-row:last-child { border-block-end: 1px solid rgba(255,255,255,.085); }
+.skills-marquee-copy { display: flex; align-items: flex-start; gap: .9rem; min-width: 0; }
+.skills-marquee-copy .skills-expertise-number { flex: 0 0 auto; padding-top: .18rem; }
+.skills-expertise-number { color: rgba(215,255,101,.76); font-size: .68rem; font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: .14em; }
+.skills-expertise-title { color: rgba(255,255,255,.94); font-size: .98rem; font-weight: 600; letter-spacing: -.025em; }
+.skills-expertise-description { max-width: 22rem; margin-top: .35rem; color: rgba(255,255,255,.46); font-size: .72rem; line-height: 1.55; }
+.skills-marquee-viewport {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: .65rem 0;
+  outline-offset: 5px;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.skills-marquee-track { display: flex; width: max-content; }
+.skills-marquee-group { display: flex; flex: 0 0 auto; align-items: center; gap: .7rem; padding-right: .7rem; }
+.skills-marquee-item {
+  display: inline-flex;
+  min-height: 3.15rem;
+  align-items: center;
+  gap: .62rem;
+  padding: .55rem .85rem;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: .85rem;
+  background: rgba(255,255,255,.025);
+  color: rgba(255,255,255,.76);
+  font-size: .76rem;
+  white-space: nowrap;
+  transition: border-color .25s ease, background-color .25s ease, color .25s ease, transform .25s ease;
+}
+.skills-marquee-icon {
+  display: block;
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal;
+}
+/* The Next.js mark is black; give it a light disc so it remains legible on the dark UI. */
+.skills-marquee-icon-nextjs {
+  border-radius: 50%;
+  background: #fff;
+  padding: 2px;
+}
+.skills-marquee-item:hover { transform: translateY(-2px); border-color: rgba(215,255,101,.3); background: rgba(215,255,101,.055); color: #fff; }
+.skills-marquee-forward .skills-marquee-track { animation: skills-marquee-forward 34s linear infinite; }
+.skills-marquee-reverse .skills-marquee-track { animation: skills-marquee-reverse 38s linear infinite; }
 .skills-marquee-viewport:hover .skills-marquee-track,
 .skills-marquee-viewport:focus-visible .skills-marquee-track { animation-play-state: paused; }
-.skills-marquee-item { display: inline-flex; min-height: 3.15rem; flex: 0 0 auto; align-items: center; gap: .65rem; padding: .55rem .9rem .55rem .65rem; border: 1px solid rgba(255,255,255,.095); border-radius: .9rem; background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.018)); color: rgba(255,255,255,.76); font-size: .76rem; font-weight: 550; white-space: nowrap; transition: border-color .25s ease, background .25s ease, color .25s ease, transform .25s ease; }
-.skills-marquee-item:hover { transform: translateY(-2px); border-color: rgba(215,255,101,.3); background: rgba(215,255,101,.055); color: rgba(255,255,255,.96); }
-.skills-marquee-icon { display: grid; width: 1.85rem; height: 1.85rem; flex: 0 0 auto; place-items: center; border: 1px solid currentColor; border-radius: .58rem; background: rgba(255,255,255,.035); font-size: .72rem; font-weight: 750; letter-spacing: -.06em; line-height: 1; }
-.skills-marquee-icon-react { color: #61dafb; font-size: 1.25rem; }
-.skills-marquee-icon-next { color: #fff; font-size: 1rem; }
-.skills-marquee-icon-typescript { color: #3178c6; }
-.skills-marquee-icon-javascript { color: #f0db4f; }
-.skills-marquee-icon-tailwind { color: #38bdf8; font-size: 1.45rem; }
-.skills-marquee-icon-svelte { color: #ff6b3d; font-size: 1.1rem; }
-.skills-marquee-icon-node { color: #83cd29; }
-.skills-marquee-icon-python { color: #ffd343; }
-.skills-marquee-icon-django { color: #44b78b; }
-.skills-marquee-icon-api { color: #a7c7ff; font-size: .58rem; }
-.skills-marquee-icon-graphql { color: #e535ab; font-size: 1.35rem; }
-.skills-marquee-icon-postgres { color: #699eca; font-size: .64rem; }
-.skills-marquee-icon-flutter { color: #54c5f8; font-size: 1.1rem; }
-.skills-marquee-icon-google { color: #8ab4f8; }
-.skills-marquee-icon-ai { color: var(--accent); font-size: .65rem; }
-.skills-marquee-icon-automation { color: #c5e879; font-size: 1.1rem; }
-.skills-marquee-icon-docker { color: #2496ed; font-size: 1rem; }
-.skills-marquee-icon-git { color: #f05032; font-size: 1.05rem; }
-.skills-marquee-icon-figma { color: #a78bfa; font-size: 1.1rem; }
-.skills-marquee-icon-design { color: #d7ff65; font-size: 1.05rem; }
 @keyframes skills-marquee-forward { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes skills-marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+/* About uplift — restore the full-image 3D work ring treatment */
+.about-work-ring-section { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: 2.5rem; overflow: hidden; border-block: 1px solid rgba(255,255,255,.08); padding: 3rem 0; }
+.about-work-ring-stage { position: relative; display: grid; min-width: 0; height: 25rem; place-items: center; perspective: 1250px; isolation: isolate; }
+.about-work-ring-stage::before { position: absolute; width: min(78%,25rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle,rgba(215,255,101,.085),rgba(215,255,101,.018) 48%,transparent 72%); content: ""; pointer-events: none; }
+.about-work-ring { --ring-depth: 16.5rem; position: relative; width: 12rem; height: 16rem; transform-style: preserve-3d; will-change: transform; }
+.about-work-ring-card { position: absolute; inset: 0; width: 12rem; height: 16rem; overflow: hidden; border: 1px solid rgba(255,255,255,.15); border-radius: 1rem; background: #101213; backface-visibility: hidden; box-shadow: 0 18px 55px rgba(0,0,0,.34); }
+.about-work-ring-card-inner { position: relative; display: flex; width: 100%; height: 100%; flex-direction: column; overflow: hidden; border-radius: inherit; background: linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.008)); }
+.about-work-ring-media { position: relative; flex: 1 1 auto; min-height: 0; margin: .45rem .45rem 0; overflow: hidden; border-radius: .65rem; background: radial-gradient(circle at 50% 42%,rgba(255,255,255,.075),rgba(255,255,255,.018) 72%); }
+.about-work-ring-image { object-fit: contain; object-position: center; padding: .35rem; }
+.about-work-ring-caption { position: relative; flex: 0 0 auto; padding: .8rem .75rem .9rem; background: linear-gradient(180deg,rgba(16,18,19,.72),#101213 35%); }
+.about-work-ring-caption::before { position: absolute; top: 0; left: .75rem; width: 1.5rem; height: 1px; background: rgba(215,255,101,.65); content: ""; }
+.about-work-ring-caption span { display: block; overflow: hidden; color: rgba(255,255,255,.84); font-size: .65rem; font-weight: 550; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (min-width: 1024px) {
+  .about-work-ring-section { gap: 3rem; padding-block: 3.5rem; }
+  .about-work-ring-stage { height: 27rem; }
+}
+@media (max-width: 900px) {
+  .about-hero-grid { grid-template-columns: minmax(0,1.15fr) minmax(210px,.85fr); gap: 2rem; }
+  .about-hero-title { font-size: clamp(3.7rem, 8vw, 6.5rem); }
+  .skills-marquee-row { grid-template-columns: minmax(180px,.8fr) minmax(0,1.2fr); }
+}
 @media (max-width: 767px) {
-  .skills-marquee-row { grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: 1.1rem 0 1.25rem; }
-  .skills-marquee-copy { gap: .75rem; }
-  .skills-marquee-copy > div { min-width: 0; }
+  .about-hero-grid { grid-template-columns: minmax(0,1fr); gap: 2.25rem; padding-top: 2.5rem; }
+  .about-hero-copy { order: 1; }
+  .about-hero-visual { order: 0; width: min(66%, 19rem); justify-self: center; }
+  .about-hero-title { max-width: none; font-size: clamp(3.7rem, 15vw, 6rem); }
+  .about-hero-description { font-size: .84rem; }
+  .about-hero-actions { gap: .55rem; }
+  .skills-marquee-row { grid-template-columns: minmax(0,1fr); gap: .55rem; padding-block: .9rem; }
+  .skills-marquee-copy { align-items: flex-start; }
   .skills-marquee-viewport { margin-inline: -.25rem; }
-  .skills-marquee-item { min-height: 2.9rem; padding-right: .8rem; font-size: .72rem; }
-  .skills-marquee-icon { width: 1.7rem; height: 1.7rem; }
+  .about-work-ring-section { grid-template-columns: minmax(0,1fr); gap: .5rem; padding-block: 2rem; }
+  .about-work-ring-stage { height: 19rem; perspective: 900px; }
+  .about-work-ring { --ring-depth: 11rem; width: 8rem; height: 11rem; }
+  .about-work-ring-card { width: 8rem; height: 11rem; border-radius: .85rem; }
+  .about-work-ring-media { margin: .35rem .35rem 0; }
+  .about-work-ring-caption { padding: .65rem .6rem .7rem; }
+  .about-work-ring-caption span { font-size: .58rem; }
+}
+@media (max-width: 420px) {
+  .about-hero { border-radius: 1.4rem; padding: 1.1rem; }
+  .about-hero-topline { align-items: flex-start; }
+  .about-hero-index, .about-hero-location { font-size: .55rem; }
+  .about-hero-visual { width: 72%; }
+  .about-hero-actions > a { flex: 1 1 auto; }
+  .skills-marquee-item { min-height: 2.9rem; padding: .5rem .7rem; font-size: .7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .skills-marquee-track { width: 100%; animation: none !important; transform: none !important; }
-  .skills-marquee-viewport { overflow: visible; -webkit-mask-image: none; mask-image: none; }
-  .skills-marquee-group { width: 100%; flex-wrap: wrap; gap: .5rem; padding: 0; }
+  .skills-marquee-track { animation: none !important; }
+  .skills-marquee-viewport { overflow: visible; mask-image: none; }
+  .skills-marquee-group { flex-wrap: wrap; }
   .skills-marquee-group[aria-hidden="true"] { display: none; }
-  .skills-marquee-item { transition: none; }
-  .skills-marquee-item:hover { transform: none; }
+  .about-hero-portrait-image { transition: none; }
+  .about-hero-visual:hover .about-hero-portrait-image { transform: none; }
+  .about-work-ring { transform: rotateY(-18deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee-track { width: 100%; }
+  .skills-marquee-group:first-child { max-width: 100%; flex-wrap: wrap; }
+}
+
+
+/* About uplift — section-level storytelling reveals */
+.about-scroll-reveals { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  .about-scroll-reveals [data-about-reveal],
+  .about-scroll-reveals [data-about-reveal-item] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
 }

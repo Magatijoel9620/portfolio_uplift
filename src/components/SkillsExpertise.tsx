@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const skillGroups = [
   {
     number: "01",
@@ -5,12 +7,12 @@ const skillGroups = [
     description: "Building responsive, accessible interfaces and web experiences.",
     direction: "forward",
     skills: [
-      { name: "React", mark: "⚛", tone: "react" },
-      { name: "Next.js", mark: "N", tone: "next" },
-      { name: "TypeScript", mark: "TS", tone: "typescript" },
-      { name: "JavaScript", mark: "JS", tone: "javascript" },
-      { name: "Tailwind CSS", mark: "≋", tone: "tailwind" },
-      { name: "SvelteKit", mark: "S", tone: "svelte" },
+      { name: "React", icon: "react.svg" },
+      { name: "Next.js", icon: "nextjs.svg" },
+      { name: "TypeScript", icon: "typescript.svg" },
+      { name: "JavaScript", icon: "javascript.svg" },
+      { name: "Tailwind CSS", icon: "tailwindcss.svg" },
+      { name: "SvelteKit", icon: "sveltekit.svg" },
     ],
   },
   {
@@ -19,12 +21,12 @@ const skillGroups = [
     description: "Connecting applications, services and the data behind them.",
     direction: "reverse",
     skills: [
-      { name: "Node.js", mark: "JS", tone: "node" },
-      { name: "Python", mark: "Py", tone: "python" },
-      { name: "Django", mark: "Dj", tone: "django" },
-      { name: "REST APIs", mark: "API", tone: "api" },
-      { name: "GraphQL", mark: "◇", tone: "graphql" },
-      { name: "PostgreSQL", mark: "PG", tone: "postgres" },
+      { name: "Node.js", icon: "nodejs.svg" },
+      { name: "Python", icon: "python.svg" },
+      { name: "Django", icon: "django.svg" },
+      { name: "REST APIs", icon: "rest-api.svg" },
+      { name: "GraphQL", icon: "graphql.svg" },
+      { name: "PostgreSQL", icon: "postgresql.svg" },
     ],
   },
   {
@@ -33,10 +35,10 @@ const skillGroups = [
     description: "Creating practical tools that simplify work across devices and workflows.",
     direction: "forward",
     skills: [
-      { name: "Flutter", mark: "F", tone: "flutter" },
-      { name: "Google Apps Script", mark: "G", tone: "google" },
-      { name: "AI Integration", mark: "AI", tone: "ai" },
-      { name: "Data Automation", mark: "↗", tone: "automation" },
+      { name: "Flutter", icon: "flutter.svg" },
+      { name: "Google Apps Script", icon: "google-apps-script.svg" },
+      { name: "AI Integration", icon: "ai-integration.svg" },
+      { name: "Data Automation", icon: "data-automation.svg" },
     ],
   },
   {
@@ -45,24 +47,30 @@ const skillGroups = [
     description: "Working across implementation, collaboration and product experience.",
     direction: "reverse",
     skills: [
-      { name: "Docker", mark: "▰", tone: "docker" },
-      { name: "Git", mark: "⌘", tone: "git" },
-      { name: "Figma", mark: "◉", tone: "figma" },
-      { name: "UI/UX", mark: "✳", tone: "design" },
+      { name: "Docker", icon: "docker.svg" },
+      { name: "Git", icon: "git.svg" },
+      { name: "Figma", icon: "figma.svg" },
+      { name: "UI/UX", icon: "ui-ux.svg" },
     ],
   },
 ];
 
 type Skill = (typeof skillGroups)[number]["skills"][number];
 
-function SkillItems({ skills }: { skills: readonly Skill[] }) {
+function SkillItems({ skills, duplicate = false }: { skills: readonly Skill[]; duplicate?: boolean }) {
   return (
-    <div className="skills-marquee-group">
+    <div className="skills-marquee-group" aria-hidden={duplicate ? true : undefined}>
       {skills.map((skill) => (
         <span className="skills-marquee-item" key={skill.name}>
-          <span className={`skills-marquee-icon skills-marquee-icon-${skill.tone}`} aria-hidden="true">
-            {skill.mark}
-          </span>
+          <Image
+            src={`/icons/skills/${skill.icon}`}
+            alt=""
+            aria-hidden="true"
+            width={28}
+            height={28}
+            className={`skills-marquee-icon${skill.icon === "nextjs.svg" ? " skills-marquee-icon-nextjs" : ""}`}
+            unoptimized
+          />
           <span>{skill.name}</span>
         </span>
       ))}
@@ -97,21 +105,12 @@ export default function SkillsExpertise() {
             <div
               className={`skills-marquee-viewport skills-marquee-${group.direction}`}
               role="group"
-              aria-label={`${group.title} technologies. Focus this area to pause its movement.`}
+              aria-label={`${group.title} technologies. Hover or focus to pause the marquee.`}
               tabIndex={0}
             >
               <div className="skills-marquee-track">
                 <SkillItems skills={group.skills} />
-                <div className="skills-marquee-group" aria-hidden="true">
-                  {group.skills.map((skill) => (
-                    <span className="skills-marquee-item" key={skill.name}>
-                      <span className={`skills-marquee-icon skills-marquee-icon-${skill.tone}`}>
-                        {skill.mark}
-                      </span>
-                      <span>{skill.name}</span>
-                    </span>
-                  ))}
-                </div>
+                <SkillItems skills={group.skills} duplicate />
               </div>
             </div>
           </section>
