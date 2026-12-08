@@ -432,16 +432,18 @@ html{scroll-padding-top:6.5rem}body{min-width:320px}a,button,input,select,textar
   .service-accordion-icon { transition: none; }
 }
 
-/* Mini-phase — portfolio visual refinement. */
+/* Mini-phase — featured projects: touch-scroll and mouse-drag horizontal gallery. */
 .project-coverflow { position: relative; overflow: hidden; border-block: 1px solid rgba(255,255,255,.08); padding: 2.25rem 0 1.5rem; }
 .project-coverflow-heading { display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-start; justify-content: space-between; }
 .project-coverflow-controls { display: flex; align-items: center; gap: .85rem; }
 .project-coverflow-controls .ui-btn-icon { display: grid; width: 2.65rem; height: 2.65rem; place-items: center; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: rgba(255,255,255,.035); color: rgba(255,255,255,.8); font-size: 1.5rem; transition: border-color .2s ease, background .2s ease, color .2s ease; }
 .project-coverflow-controls .ui-btn-icon:hover { border-color: rgba(215,255,101,.45); background: rgba(215,255,101,.08); color: var(--accent); }
-.project-coverflow-stage { position: relative; display: flex; height: 22rem; align-items: center; justify-content: center; margin: 1.5rem auto 0; perspective: 1200px; transform-style: preserve-3d; }
-.project-coverflow-card { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; will-change: transform, opacity; width: min(74vw, 31rem); height: 19rem; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: 1.45rem; background: #101213; box-shadow: 0 24px 70px rgba(0,0,0,.32); backface-visibility: hidden; }
+.project-coverflow-stage { position: relative; display: flex; height: 22rem; align-items: center; gap: 1rem; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: max(1rem, calc((100% - min(74vw, 31rem)) / 2)); scrollbar-width: none; -ms-overflow-style: none; margin: 1.5rem calc(-1 * var(--container-gutter, 1rem)) 0; padding: .35rem max(1rem, calc((100% - min(74vw, 31rem)) / 2)) 1rem; cursor: grab; user-select: none; -webkit-overflow-scrolling: touch; perspective: 1200px; transform-style: preserve-3d; }
+.project-coverflow-stage::-webkit-scrollbar { display: none; }
+.project-coverflow-stage.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.project-coverflow-card { position: relative; flex: 0 0 min(74vw, 31rem); height: 19rem; overflow: hidden; scroll-snap-align: center; border: 1px solid rgba(255,255,255,.14); border-radius: 1.45rem; background: #101213; box-shadow: 0 24px 70px rgba(0,0,0,.32); backface-visibility: hidden; transform-style: preserve-3d; transition: transform .7s ease, opacity .7s ease, border-color .7s ease; }
 .project-coverflow-card > a { position: absolute; inset: 0; display: block; }
-.project-coverflow-card img { transition: transform .7s ease; }
+.project-coverflow-card img { pointer-events: none; transition: transform .7s ease; }
 .project-coverflow-card a:hover img { transform: scale(1.035); }
 .project-coverflow-card.is-active { border-color: rgba(215,255,101,.36); }
 .project-coverflow-overlay { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; background: linear-gradient(180deg, transparent, rgba(0,0,0,.88)); padding: 3.5rem 1.25rem 1.25rem; }
@@ -452,7 +454,13 @@ html{scroll-padding-top:6.5rem}body{min-width:320px}a,button,input,select,textar
 .project-coverflow-dots { display: flex; align-items: center; gap: .45rem; }
 .project-coverflow-dots button { width: .42rem; height: .42rem; border-radius: 999px; background: rgba(255,255,255,.25); transition: width .2s ease, background .2s ease; }
 .project-coverflow-dots button.is-active { width: 1.35rem; background: var(--accent); }
-.project-coverflow-stage.is-reduced .project-coverflow-card { position: relative; left: auto; top: auto; transform: none; width: min(88vw, 38rem); }
+@media (min-width: 768px) {
+  .project-coverflow-heading { flex-direction: row; align-items: flex-end; }
+  .project-coverflow-stage { gap: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-coverflow-card img, .project-coverflow-controls .ui-btn-icon, .project-coverflow-dots button { transition: none; }
+}
 
 .editorial-archive-featured { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; align-items: stretch; }
 .editorial-archive-card { display: flex; min-width: 0; height: 100%; overflow: hidden; border: 1px solid rgba(255,255,255,.09); border-radius: 1.35rem; background: #101213; transition: border-color .25s ease, transform .25s ease, background .25s ease; }
@@ -493,7 +501,7 @@ html{scroll-padding-top:6.5rem}body{min-width:320px}a,button,input,select,textar
 @media (max-width: 639px) {
   .project-coverflow { padding-top: 1.75rem; }
   .project-coverflow-stage { height: 18rem; margin-top: 1rem; }
-  .project-coverflow-card { width: 76vw; height: 16rem; border-radius: 1.1rem; }
+  .project-coverflow-card { flex-basis: 76vw; height: 16rem; border-radius: 1.1rem; }
   .project-coverflow-overlay { padding: 2.5rem 1rem 1rem; }
   .project-coverflow-caption { align-items: flex-start; flex-direction: column; }
   .about-work-ring-section { grid-template-columns: minmax(0,1fr); gap: .75rem; }

@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { gsap } from "gsap";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { PointerEvent } from "react";
 import { useReducedMotion } from "motion/react";
 import { projects } from "@/lib/data";
 
@@ -22,42 +22,85 @@ const featuredProjects = featuredSlugs
 
 export default function ProjectCoverflow() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const isDraggingRef = useRef(false);
+  const dragStartXRef = useRef(0);
+  const dragStartScrollRef = useRef(0);
+  const didDragRef = useRef(false);
   const reduceMotion = useReducedMotion();
   const activeProject = featuredProjects[activeIndex];
-  const visibleItems = useMemo(() => featuredProjects.map((project, index) => {
-    let offset = index - activeIndex;
-    if (offset > featuredProjects.length / 2) offset -= featuredProjects.length;
-    if (offset < -featuredProjects.length / 2) offset += featuredProjects.length;
-    return { project, offset };
-  }), [activeIndex]);
 
-  const move = (direction: -1 | 1) => {
-    setActiveIndex((current) => (current + direction + featuredProjects.length) % featuredProjects.length);
-  };
+  const syncActiveCard = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
 
-  useLayoutEffect(() => {
-    const stage = stageRef.current;
-    if (!stage || reduceMotion) return;
+    const trackCenter = track.scrollLeft + track.clientWidth / 2;
+    const cards = Array.from(track.querySelectorAll<HTMLElement>(".project-coverflow-card"));
+    let closestIndex = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
 
-    const cards = gsap.utils.toArray<HTMLElement>(".project-coverflow-card", stage);
-    cards.forEach((card) => {
-      const offset = Number(card.dataset.offset ?? 0);
-      const distance = Math.abs(offset);
-      gsap.to(card, {
-        xPercent: -50 + offset * 68,
-        yPercent: -50,
-        rotateY: offset * -32,
-        scale: offset === 0 ? 1 : Math.max(0.7, 0.88 - distance * 0.055),
-        autoAlpha: distance > 1 ? 0.24 : offset === 0 ? 1 : 0.66,
-        duration: 0.9,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
+    cards.forEach((card, index) => {
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const distance = Math.abs(cardCenter - trackCenter);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
     });
 
-    return () => gsap.killTweensOf(cards);
-  }, [activeIndex, reduceMotion]);
+    setActiveIndex((current) => current === closestIndex ? current : closestIndex);
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.addEventListener("scroll", syncActiveCard, { passive: true });
+    syncActiveCard();
+    return () => track.removeEventListener("scroll", syncActiveCard);
+  }, [syncActiveCard]);
+
+  const goTo = (index: number) => {
+    const track = trackRef.current;
+    const card = track?.querySelectorAll<HTMLElement>(".project-coverflow-card")[index];
+    if (!track || !card) return;
+
+    track.scrollTo({
+      left: card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
+
+  const move = (direction: -1 | 1) => {
+    goTo((activeIndex + direction + featuredProjects.length) % featuredProjects.length);
+  };
+
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    const track = trackRef.current;
+    if (!track) return;
+    isDraggingRef.current = true;
+    didDragRef.current = false;
+    dragStartXRef.current = event.clientX;
+    dragStartScrollRef.current = track.scrollLeft;
+    track.classList.add("is-dragging");
+    track.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const track = trackRef.current;
+    if (!track || !isDraggingRef.current) return;
+    const delta = event.clientX - dragStartXRef.current;
+    if (Math.abs(delta) > 5) didDragRef.current = true;
+    track.scrollLeft = dragStartScrollRef.current - delta;
+  };
+
+  const endPointerDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const track = trackRef.current;
+    if (!track || !isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    track.classList.remove("is-dragging");
+    if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
+  };
 
   if (!activeProject) return null;
 
@@ -76,35 +119,52 @@ export default function ProjectCoverflow() {
         </div>
       </div>
 
-      <div ref={stageRef} className={`project-coverflow-stage ${reduceMotion ? "is-reduced" : ""}`}>
-        {visibleItems.map(({ project, offset }) => {
-          if (Math.abs(offset) > 2) return null;
-          const isActive = offset === 0;
+      <div
+        ref={trackRef}
+        className="project-coverflow-stage"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endPointerDrag}
+        onPointerCancel={endPointerDrag}
+        onClickCapture={(event) => {
+          if (!didDragRef.current) return;
+          event.preventDefault();
+          event.stopPropagation();
+          didDragRef.current = false;
+        }}
+      >
+        {featuredProjects.map((project, index) => {
+          const offset = index - activeIndex;
+          const distance = Math.abs(offset);
+
           return (
-            <div
+            <article
               key={project.slug}
-              data-offset={offset}
-              aria-hidden={!isActive}
-              className={`project-coverflow-card ${isActive ? "is-active" : ""}`}
-              style={reduceMotion ? { display: isActive ? "block" : "none" } : { zIndex: 10 - Math.abs(offset), pointerEvents: Math.abs(offset) > 1 ? "none" : "auto" }}
+              className={`project-coverflow-card ${offset === 0 ? "is-active" : ""}`}
+              style={{
+                transform: `translateX(${offset * -32}%) rotateY(${offset * -24}deg) scale(${offset === 0 ? 1 : Math.max(0.7, 0.88 - distance * 0.055)})`,
+                zIndex: 10 - distance,
+                opacity: distance > 1 ? 0.24 : offset === 0 ? 1 : 0.66,
+                pointerEvents: distance > 1 ? "none" : "auto",
+              }}
             >
-              <Link href={`/projects/${project.slug}`} tabIndex={isActive ? 0 : -1} aria-label={`Open ${project.title} case study`}>
-                <Image src={project.imageUrl} alt={`${project.title} preview`} fill sizes="(max-width: 768px) 88vw, 60vw" className="object-cover" />
+              <Link href={`/projects/${project.slug}`} aria-label={`Open ${project.title} case study`} draggable={false}>
+                <Image src={project.imageUrl} alt={`${project.title} preview`} fill sizes="(max-width: 768px) 86vw, 62vw" className="object-contain" draggable={false} />
                 <span className="project-coverflow-overlay"><span>{project.classification ?? "Selected project"}</span><strong>{project.title}</strong><span>Open case study ↗</span></span>
               </Link>
-            </div>
+            </article>
           );
         })}
       </div>
 
       <div className="project-coverflow-caption">
-        <div>
+        <div aria-live="polite">
           <p className="mono text-[9px] uppercase tracking-[.16em] text-white/35">{activeProject.classification ?? "Selected project"}</p>
           <p className="mt-1 text-sm text-white/70">{activeProject.title}</p>
         </div>
         <div className="project-coverflow-dots" aria-label="Choose featured project">
           {featuredProjects.map((project, index) => (
-            <button key={project.slug} type="button" onClick={() => setActiveIndex(index)} aria-label={`Show ${project.title}`} aria-current={index === activeIndex ? "true" : undefined} className={index === activeIndex ? "is-active" : ""} />
+            <button key={project.slug} type="button" onClick={() => goTo(index)} aria-label={`Show ${project.title}`} aria-current={index === activeIndex ? "true" : undefined} className={index === activeIndex ? "is-active" : ""} />
           ))}
         </div>
       </div>

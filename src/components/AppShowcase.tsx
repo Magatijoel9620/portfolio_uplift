@@ -51,7 +51,7 @@ export default function AppShowcase() {
                   <div className="mt-5 flex flex-wrap gap-2">
                     <span className="rounded-full border border-[#d7ff65]/20 bg-[#d7ff65]/[.04] px-3 py-1.5 text-[9px] uppercase tracking-[.1em] text-[#d7ff65]/75">{app.availabilityLabel}</span>
                     {app.version && <span className="rounded-full border border-white/10 px-3 py-1.5 text-[9px] text-white/40">v{app.version}</span>}
-                    {app.walkthroughVideoId && <span className="rounded-full border border-white/10 px-3 py-1.5 text-[9px] text-white/45">Intro video</span>}
+                    {app.introVideoId && <span className="rounded-full border border-white/10 px-3 py-1.5 text-[9px] text-white/45">Intro video</span>}
                   </div>
                 </div>
               </Link>

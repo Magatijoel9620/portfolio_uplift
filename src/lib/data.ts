@@ -52,6 +52,8 @@ export const projects: Project[] = [
     classification: "Hempon product · Property management",
     archiveCategory: "Product",
     evidenceNote: "Product profile, screenshots and release route are available on this portfolio.",
+    walkthroughVideoId: "pGEMbx726WE",
+    walkthroughTitle: "Landlord Ledger walkthrough",
     description:
       "A modern property management application that helps landlords manage properties, units, tenants, rent, payments, arrears and financial records, while connecting landlords with prospective tenants through an integrated property marketplace.",
 
@@ -104,7 +106,7 @@ The application is built with Flutter and Supabase, combining a modern cross-pla
     classification: "Hempon product · Farm management",
     archiveCategory: "Product",
     evidenceNote: "Product profile, screenshots and release route are available on this portfolio.",
-    walkthroughVideoId: "SiKJtO9A1YQ",
+    walkthroughVideoId: "a8NmxEyLq6s",
     walkthroughTitle: "Farmora introduction",
     description:
       "A modern farm management application designed to help farm owners and managers manage livestock, inventory, sales, expenses, customers and day-to-day farm operations from one place.",

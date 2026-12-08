@@ -19,9 +19,18 @@ export default function VideoShowcase({
           <h2 className="mt-3 text-2xl font-medium text-white md:text-3xl">{title}</h2>
           {description && <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">{description}</p>}
         </div>
-        <span className={`w-fit rounded-full border px-3 py-1.5 text-[10px] uppercase tracking-[.14em] ${videoId ? "border-[#d7ff65]/25 text-[#d7ff65]/75" : "border-white/10 text-white/35"}`}>
-          {videoId ? "Video available" : "Video slot"}
-        </span>
+        {videoId ? (
+          <a
+            href={`https://www.youtube.com/watch?v=${videoId}`}
+            target="_blank"
+            rel="noreferrer"
+            className="w-fit rounded-full border border-[#d7ff65]/25 px-3 py-2 text-[10px] uppercase tracking-[.14em] text-[#d7ff65]/75 transition hover:border-[#d7ff65]/50 hover:text-[#d7ff65] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d7ff65]"
+          >
+            Watch on YouTube ↗
+          </a>
+        ) : (
+          <span className="w-fit rounded-full border border-white/10 px-3 py-1.5 text-[10px] uppercase tracking-[.14em] text-white/35">Video slot</span>
+        )}
       </div>
 
       {videoId ? (

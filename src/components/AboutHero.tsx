@@ -39,7 +39,7 @@ export default function AboutHero() {
   return (
     <header ref={heroRef} className="about-hero" aria-labelledby="about-hero-title">
       <div className="about-hero-topline" data-about-hero-intro>
-        <span className="about-hero-index">ABOUT / 01</span>
+        <span className="about-hero-index">ABOUT</span>
         <span className="about-hero-location"><span aria-hidden="true" /> Mombasa, Kenya</span>
       </div>
 
@@ -107,7 +107,7 @@ export default function AboutHero() {
               sizes="(max-width: 767px) 72vw, (max-width: 1023px) 38vw, 420px"
               className="about-hero-portrait-image"
             />
-            <span className="about-hero-portrait-index" aria-hidden="true">MJ / 01</span>
+            <span className="about-hero-portrait-index" aria-hidden="true">MJ</span>
           </div>
           <div className="about-hero-caption">
             <span className="about-hero-caption-line" aria-hidden="true" />

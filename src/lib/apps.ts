@@ -12,9 +12,11 @@ export type AppDefinition = {
   guideUrl: string;
   features: string[];
   accent: string;
-  /** Published YouTube introduction or product walkthrough. */
-  walkthroughVideoId?: string;
-  walkthroughTitle?: string;
+  /** Product/project introduction video, shown on the product page. */
+  introVideoId?: string;
+  introTitle?: string;
+  /** Practical user-guide walkthrough, shown only on the user-guide page. */
+  guideVideoId?: string;
   availabilityLabel: string;
 };
 
@@ -41,8 +43,9 @@ export const apps: AppDefinition[] = [
       "Excel, PDF and printing workflows",
     ],
     accent: "Farm operations",
-    walkthroughVideoId: "SiKJtO9A1YQ",
-    walkthroughTitle: "Farmora introduction",
+    introVideoId: "SiKJtO9A1YQ",
+    introTitle: "Farmora introduction",
+    guideVideoId: "a8NmxEyLq6s",
     availabilityLabel: "Android download · Web app",
   },
   {
@@ -81,6 +84,7 @@ export const apps: AppDefinition[] = [
     projectSlug: "landlord-ledger",
     downloadUrl: "/api/download/landlord-ledger",
     guideUrl: "/landlord-ledger/user-guide",
+    guideVideoId: "pGEMbx726WE",
     features: [
       "Property and unit management",
       "Tenant records",

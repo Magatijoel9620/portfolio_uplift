@@ -68,10 +68,10 @@ export default function AppGuidePage({ app }: { app: AppDefinition }) {
         </header>
 
         <VideoShowcase
-          title={`${app.name} guide walkthrough`}
-          description="Watch the product introduction or a practical walkthrough alongside the written guide. More chapter videos can be added as they are published."
-          videoId={app.walkthroughVideoId}
-          placeholderLabel={`${app.name} guide video coming soon`}
+          title={`${app.name} user guide walkthrough`}
+          description="Follow the practical guide walkthrough alongside the written instructions."
+          videoId={app.guideVideoId}
+          placeholderLabel={`${app.name} guide walkthrough coming soon`}
         />
 
         <section className="mt-16 grid gap-3">

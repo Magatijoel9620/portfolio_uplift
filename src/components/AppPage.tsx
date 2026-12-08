@@ -133,9 +133,9 @@ export default function AppPage({ app }: { app: AppDefinition }) {
         )}
 
         <VideoShowcase
-          title={app.walkthroughTitle ?? `${app.name} walkthrough`}
-          description="See how the product is introduced and how its main experience fits together."
-          videoId={app.walkthroughVideoId}
+          title={app.introTitle ?? `${app.name} introduction`}
+          description="Get an overview of the product and the experience it provides."
+          videoId={app.introVideoId}
           placeholderLabel={`${app.name} walkthrough coming soon`}
         />
 
