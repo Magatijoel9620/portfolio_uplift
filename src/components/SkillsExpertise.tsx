@@ -105,7 +105,7 @@ export default function SkillsExpertise() {
             <div
               className={`skills-marquee-viewport skills-marquee-${group.direction}`}
               role="group"
-              aria-label={`${group.title} technologies. Hover or focus to pause the marquee.`}
+              aria-label={`${group.title} technologies. Hover, touch, or focus to pause the marquee.`}
               tabIndex={0}
             >
               <div className="skills-marquee-track">

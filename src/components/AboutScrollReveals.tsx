@@ -22,9 +22,13 @@ export default function AboutScrollReveals({ children }: AboutScrollRevealsProps
     if (!root) return;
 
     const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
+
+    const setupReveals = (mobile: boolean) => {
       const context = gsap.context(() => {
         const sections = root.querySelectorAll<HTMLElement>("[data-about-reveal]");
+        const travel = mobile ? 10 : 18;
+        const duration = mobile ? 0.46 : 0.68;
+        const stagger = mobile ? 0.055 : 0.11;
 
         sections.forEach((section) => {
           const items = section.querySelectorAll<HTMLElement>(
@@ -34,17 +38,17 @@ export default function AboutScrollReveals({ children }: AboutScrollRevealsProps
           if (items.length) {
             gsap.fromTo(
               items,
-              { autoAlpha: 0, y: 18 },
+              { autoAlpha: 0, y: travel },
               {
                 autoAlpha: 1,
                 y: 0,
-                duration: 0.68,
-                stagger: 0.11,
+                duration,
+                stagger,
                 ease: "power2.out",
                 clearProps: "transform",
                 scrollTrigger: {
                   trigger: section,
-                  start: "top 84%",
+                  start: mobile ? "top 91%" : "top 84%",
                   once: true,
                 },
               },
@@ -52,16 +56,16 @@ export default function AboutScrollReveals({ children }: AboutScrollRevealsProps
           } else {
             gsap.fromTo(
               section,
-              { autoAlpha: 0, y: 20 },
+              { autoAlpha: 0, y: mobile ? 12 : 20 },
               {
                 autoAlpha: 1,
                 y: 0,
-                duration: 0.72,
+                duration: mobile ? 0.5 : 0.72,
                 ease: "power2.out",
                 clearProps: "transform",
                 scrollTrigger: {
                   trigger: section,
-                  start: "top 86%",
+                  start: mobile ? "top 91%" : "top 86%",
                   once: true,
                 },
               },
@@ -71,7 +75,10 @@ export default function AboutScrollReveals({ children }: AboutScrollRevealsProps
       }, root);
 
       return () => context.revert();
-    });
+    };
+
+    media.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => setupReveals(false));
+    media.add("(prefers-reduced-motion: no-preference) and (max-width: 767px)", () => setupReveals(true));
 
     return () => media.revert();
   }, []);

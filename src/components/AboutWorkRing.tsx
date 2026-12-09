@@ -28,7 +28,8 @@ export default function AboutWorkRing() {
     if (!ring || !stage) return;
 
     const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
+
+    media.add("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)", () => {
       const rotation = gsap.to(ring, {
         rotationY: 360,
         duration: 42,
@@ -51,6 +52,30 @@ export default function AboutWorkRing() {
         rotation.kill();
       };
     });
+
+    media.add("(prefers-reduced-motion: no-preference) and (hover: none), (prefers-reduced-motion: no-preference) and (pointer: coarse)", () => {
+      const rotation = gsap.to(ring, {
+        rotationY: 360,
+        duration: 58,
+        ease: "none",
+        repeat: -1,
+      });
+      const pause = () => rotation.pause();
+      const resume = () => rotation.play();
+
+      stage.addEventListener("pointerdown", pause, { passive: true });
+      window.addEventListener("pointerup", resume, { passive: true });
+      window.addEventListener("pointercancel", resume, { passive: true });
+      stage.addEventListener("pointerdown", pause, { passive: true });
+
+      return () => {
+        stage.removeEventListener("pointerdown", pause);
+        window.removeEventListener("pointerup", resume);
+        window.removeEventListener("pointercancel", resume);
+        rotation.kill();
+      };
+    });
+
     media.add("(prefers-reduced-motion: reduce)", () => {
       gsap.set(ring, { rotationY: -18 });
     });

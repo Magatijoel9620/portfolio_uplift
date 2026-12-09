@@ -699,10 +699,23 @@ html{scroll-padding-top:6.5rem}body{min-width:320px}a,button,input,select,textar
 .skills-marquee-item:hover { transform: translateY(-2px); border-color: rgba(215,255,101,.3); background: rgba(215,255,101,.055); color: #fff; }
 .skills-marquee-forward .skills-marquee-track { animation: skills-marquee-forward 34s linear infinite; }
 .skills-marquee-reverse .skills-marquee-track { animation: skills-marquee-reverse 38s linear infinite; }
-.skills-marquee-viewport:hover .skills-marquee-track,
-.skills-marquee-viewport:focus-visible .skills-marquee-track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  .skills-marquee-viewport:hover .skills-marquee-track,
+  .skills-marquee-viewport:focus-visible .skills-marquee-track { animation-play-state: paused; }
+}
 @keyframes skills-marquee-forward { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes skills-marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+/* Responsive motion tuning — keep the same visual language with lighter mobile timing. */
+@media (max-width: 767px) and (hover: none) {
+  .skills-marquee-forward .skills-marquee-track { animation-duration: 48s; }
+  .skills-marquee-reverse .skills-marquee-track { animation-duration: 54s; }
+  .skills-marquee-viewport:active .skills-marquee-track,
+  .skills-marquee-viewport:focus-visible .skills-marquee-track { animation-play-state: paused; }
+}
+@media (max-width: 767px) and (pointer: coarse) {
+  .skills-marquee-item:hover { transform: none; }
+}
 
 /* About uplift — restore the full-image 3D work ring treatment */
 .about-work-ring-section { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: 2.5rem; overflow: hidden; border-block: 1px solid rgba(255,255,255,.08); padding: 3rem 0; }
