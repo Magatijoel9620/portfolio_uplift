@@ -557,7 +557,8 @@ html{scroll-padding-top:6.5rem}body{min-width:320px}a,button,input,select,textar
   text-transform: uppercase;
 }
 .about-hero-location { display: inline-flex; align-items: center; gap: .55rem; letter-spacing: .08em; }
-.about-hero-location > span { width: .42rem; height: .42rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px rgba(215,255,101,.48); }
+.about-hero-location > span { width: .42rem; height: .42rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px rgba(215,255,101,.48); animation: about-location-blink 1.6s ease-in-out infinite; }
+@keyframes about-location-blink { 50% { opacity: .35; box-shadow: 0 0 3px rgba(215,255,101,.3); } }
 .about-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr);

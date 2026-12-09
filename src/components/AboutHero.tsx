@@ -40,7 +40,7 @@ export default function AboutHero() {
     <header ref={heroRef} className="about-hero" aria-labelledby="about-hero-title">
       <div className="about-hero-topline" data-about-hero-intro>
         <span className="about-hero-index">ABOUT</span>
-        <span className="about-hero-location"><span aria-hidden="true" /> Mombasa, Kenya</span>
+        <span className="about-hero-location"><span aria-hidden="true" /> Kenya</span>
       </div>
 
       <div className="about-hero-grid">
@@ -54,7 +54,7 @@ export default function AboutHero() {
           </p>
           <div className="about-hero-description" data-about-hero-intro>
             <p>
-              I’m a developer and IT professional based in Mombasa, Kenya. Through my work with
+              I’m a developer and IT professional based in Kenya. Through my work with
               Hempon Group, I design and build websites, business systems, mobile applications,
               automation tools and AI-enabled experiences — with a focus on solving practical
               problems and making technology easier to use.
