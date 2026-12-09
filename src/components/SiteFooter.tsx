@@ -11,7 +11,7 @@ const socials = [
 
 export default function SiteFooter() {
   return (
-    <footer className="relative isolate overflow-hidden border-t border-white/10 bg-[#08090a]">
+    <footer className="relative isolate overflow-hidden rounded-t-[2.25rem] border-x border-t border-white/10 bg-[linear-gradient(180deg,#101314_0%,#08090a_34%)]">
       {/* Subtle lime glow from the right */}
       <div
         aria-hidden="true"
