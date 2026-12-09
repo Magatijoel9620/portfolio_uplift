@@ -64,7 +64,8 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
-      <main className="container max-w-6xl py-12 md:py-20">
+      <main className="grid-noise min-h-screen">
+        <div className="container max-w-6xl py-12 md:py-20">
         <AboutHero />
         <AboutScrollReveals>
         <section className="mt-20 md:mt-24" aria-labelledby="story-heading" data-about-reveal>
@@ -178,6 +179,7 @@ export default function AboutPage() {
           </div>
         </section>
         </AboutScrollReveals>
+        </div>
       </main>
       <SiteFooter />
     </>

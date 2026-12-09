@@ -6,6 +6,7 @@ import { useState } from "react";
 
 const links = [
   { label: "Work", href: "/#work", className: "hidden sm:inline-flex" },
+  { label: "Projects", href: "/projects", className: "hidden lg:inline-flex" },
   { label: "Insights", href: "/posts", className: "hidden md:inline-flex" },
   { label: "Products", href: "/apps", className: "inline-flex" },
   { label: "Services", href: "/services", className: "hidden xl:inline-flex" },
