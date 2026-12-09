@@ -699,23 +699,10 @@ html{scroll-padding-top:6.5rem}body{min-width:320px}a,button,input,select,textar
 .skills-marquee-item:hover { transform: translateY(-2px); border-color: rgba(215,255,101,.3); background: rgba(215,255,101,.055); color: #fff; }
 .skills-marquee-forward .skills-marquee-track { animation: skills-marquee-forward 34s linear infinite; }
 .skills-marquee-reverse .skills-marquee-track { animation: skills-marquee-reverse 38s linear infinite; }
-@media (hover: hover) and (pointer: fine) {
-  .skills-marquee-viewport:hover .skills-marquee-track,
-  .skills-marquee-viewport:focus-visible .skills-marquee-track { animation-play-state: paused; }
-}
+.skills-marquee-viewport:hover .skills-marquee-track,
+.skills-marquee-viewport:focus-visible .skills-marquee-track { animation-play-state: paused; }
 @keyframes skills-marquee-forward { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes skills-marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-
-/* Responsive motion tuning — keep the same visual language with lighter mobile timing. */
-@media (max-width: 767px) and (hover: none) {
-  .skills-marquee-forward .skills-marquee-track { animation-duration: 48s; }
-  .skills-marquee-reverse .skills-marquee-track { animation-duration: 54s; }
-  .skills-marquee-viewport:active .skills-marquee-track,
-  .skills-marquee-viewport:focus-visible .skills-marquee-track { animation-play-state: paused; }
-}
-@media (max-width: 767px) and (pointer: coarse) {
-  .skills-marquee-item:hover { transform: none; }
-}
 
 /* About uplift — restore the full-image 3D work ring treatment */
 .about-work-ring-section { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: 2.5rem; overflow: hidden; border-block: 1px solid rgba(255,255,255,.08); padding: 3rem 0; }
@@ -791,3 +778,35 @@ html{scroll-padding-top:6.5rem}body{min-width:320px}a,button,input,select,textar
     transform: none !important;
   }
 }
+
+
+/* Homepage hero — Hempon monogram composition */
+.hempon-hero-visual { isolation: isolate; }
+.hempon-hero-aura { position:absolute; inset:12%; border-radius:50%; background:radial-gradient(circle,rgba(215,255,101,.16) 0%,rgba(215,255,101,.055) 34%,transparent 70%); filter:blur(18px); transform:translateZ(2px); }
+.hempon-hero-core { isolation:isolate; box-shadow:0 30px 100px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08); }
+.hempon-hero-logo-halo { border:1px solid rgba(215,255,101,.18); box-shadow:0 0 55px rgba(215,255,101,.11),inset 0 0 45px rgba(215,255,101,.045); }
+.hempon-hero-logo { filter:drop-shadow(0 0 18px rgba(215,255,101,.18)); }
+.hempon-hero-orbit { position:absolute; z-index:0; inset:7%; border:1px solid rgba(255,255,255,.13); border-radius:50%; pointer-events:none; }
+.hempon-hero-orbit::before { position:absolute; inset:8%; border:1px dashed rgba(215,255,101,.2); border-radius:50%; content:""; }
+.hempon-hero-orbit > span { position:absolute; top:12%; left:19%; width:.48rem; height:.48rem; border-radius:50%; background:#d7ff65; box-shadow:0 0 18px rgba(215,255,101,.8); }
+.hempon-hero-orbit-outer { animation:hempon-orbit 32s linear infinite; }
+.hempon-hero-orbit-inner { inset:19%; border-color:rgba(215,255,101,.12); transform:rotate(38deg); animation:hempon-orbit-reverse 42s linear infinite; }
+.hempon-hero-orbit-inner::before { inset:-11%; border-style:solid; border-color:rgba(255,255,255,.055); }
+.hempon-hero-orbit-inner > span { top:auto; bottom:7%; left:22%; width:.32rem; height:.32rem; background:rgba(255,255,255,.8); box-shadow:0 0 14px rgba(255,255,255,.55); }
+.hempon-hero-label { position:absolute; z-index:2; display:flex; align-items:center; gap:.55rem; color:rgba(255,255,255,.72); font:600 .6rem/1 "SFMono-Regular",Consolas,monospace; letter-spacing:.2em; text-shadow:0 1px 8px rgba(0,0,0,.8); white-space:nowrap; }
+.hempon-hero-label-top { top:12%; right:0; }
+.hempon-hero-label-bottom { bottom:12%; left:0; }
+.hempon-hero-label-dot { width:.34rem; height:.34rem; flex:none; border-radius:50%; background:#d7ff65; box-shadow:0 0 12px rgba(215,255,101,.55); }
+.hempon-hero-label-line { width:2rem; height:1px; background:rgba(215,255,101,.38); }
+.hempon-hero-coordinate { position:absolute; z-index:2; color:rgba(255,255,255,.72); font:600 .6rem/1.4 "SFMono-Regular",Consolas,monospace; letter-spacing:.12em; text-shadow:0 1px 8px rgba(0,0,0,.8); writing-mode:vertical-rl; }
+.hempon-hero-coordinate span { color:rgba(215,255,101,.65); }
+.hempon-hero-coordinate-left { left:4%; top:42%; transform:rotate(180deg); }
+.hempon-hero-coordinate-right { right:4%; top:40%; }
+.hempon-hero-spark { position:absolute; z-index:2; width:.22rem; height:.22rem; border:1px solid rgba(215,255,101,.75); border-radius:50%; box-shadow:0 0 14px rgba(215,255,101,.45); }
+.hempon-hero-spark-one { top:26%; right:16%; }
+.hempon-hero-spark-two { bottom:25%; left:17%; width:.14rem; height:.14rem; background:#d7ff65; }
+@keyframes hempon-orbit { to { transform:rotate(360deg); } }
+@keyframes hempon-orbit-reverse { to { transform:rotate(-322deg); } }
+@media(max-width:1023px) { .hempon-hero-visual { max-width:440px; } }
+@media(max-width:700px) { .hempon-hero-visual-wrap { max-width:430px; } .hempon-hero-visual { width:min(100%,390px); } .hempon-hero-orbit { inset:5%; } .hempon-hero-orbit-inner { inset:18%; } .hempon-hero-label { font-size:.48rem; letter-spacing:.15em; } .hempon-hero-label-line { width:1.25rem; } .hempon-hero-coordinate { font-size:.45rem; } }
+@media(prefers-reduced-motion:reduce) { .hempon-hero-orbit-outer,.hempon-hero-orbit-inner { animation:none; } }

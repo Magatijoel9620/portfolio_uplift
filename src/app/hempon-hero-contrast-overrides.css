@@ -1,0 +1,24 @@
+
+
+/* Homepage hero — contrast/readability refinement */
+.hempon-hero-label {
+  color: rgba(255,255,255,.9);
+  font-size: .62rem;
+  font-weight: 650;
+  letter-spacing: .14em;
+  text-shadow: 0 1px 10px rgba(0,0,0,.72);
+}
+.hempon-hero-coordinate {
+  color: rgba(255,255,255,.72);
+  font-size: .6rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-shadow: 0 1px 8px rgba(0,0,0,.8);
+}
+.hempon-hero-coordinate span { color: #d7ff65; }
+.hempon-hero-label-line { background: rgba(215,255,101,.72); }
+.hempon-hero-label-dot { box-shadow: 0 0 14px rgba(215,255,101,.72); }
+@media(max-width:700px) {
+  .hempon-hero-label { font-size: .53rem; letter-spacing: .11em; }
+  .hempon-hero-coordinate { font-size: .52rem; }
+}

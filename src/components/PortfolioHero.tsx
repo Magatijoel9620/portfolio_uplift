@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useReducedMotion,
+} from "motion/react";
 import { useRef } from "react";
 
 export default function PortfolioHero() {
@@ -11,8 +17,8 @@ export default function PortfolioHero() {
   const py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 110, damping: 22 });
   const sy = useSpring(py, { stiffness: 110, damping: 22 });
-  const rotateY = useTransform(sx, [-1, 1], [-7, 7]);
-  const rotateX = useTransform(sy, [-1, 1], [5, -5]);
+  const rotateY = useTransform(sx, [-1, 1], [-6, 6]);
+  const rotateX = useTransform(sy, [-1, 1], [4, -4]);
 
   const move = (event: React.PointerEvent<HTMLElement>) => {
     if (reduceMotion || event.pointerType === "touch") return;
@@ -22,7 +28,10 @@ export default function PortfolioHero() {
     py.set(((event.clientY - bounds.top) / bounds.height - 0.5) * 2);
   };
 
-  const reset = () => { px.set(0); py.set(0); };
+  const reset = () => {
+    px.set(0);
+    py.set(0);
+  };
 
   return (
     <section
@@ -40,52 +49,113 @@ export default function PortfolioHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="eyebrow">HEMPON GROUP · Founder-led digital studio</p>
+            <p className="eyebrow">HEMPON GROUP · Digital products & systems</p>
             <h1 className="display mt-6 max-w-4xl text-[clamp(3.25rem,8.5vw,8.2rem)] font-semibold leading-[.86]">
-              BUILDING<br />
-              <span className="text-white/72">USEFUL</span><br />
-              <span className="text-white/24">DIGITAL WORK.</span>
+              MAKE DIGITAL
+              <br />
+              <span className="text-white/72">WORK HARDER</span>
+              <br />
+              <span className="text-white/24">FOR BUSINESS.</span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-7 text-white/60 md:text-lg">
-              I&apos;m Magati Joel, founder of Hempon Group. I lead the work behind our digital portfolio — from websites and business systems to mobile products, automation and AI integrations — turning practical ideas into useful technology.
+              We turn real business needs into useful digital products. From
+              websites and mobile apps to custom systems, automation and AI
+              integrations, we build practical technology that solves problems,
+              streamlines work and helps businesses move forward.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#work" className="ui-btn-primary group inline-flex items-center gap-3 rounded-full bg-[#f1f2ed] px-5 py-3 text-sm font-medium text-[#111]">
-                Explore Hempon&apos;s work
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↗</span>
+              <a
+                href="#work"
+                className="ui-btn-primary group inline-flex items-center gap-3 rounded-full bg-[#f1f2ed] px-5 py-3 text-sm font-medium text-[#111]"
+              >
+                Explore our work
+                <span
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-1"
+                >
+                  ↗
+                </span>
               </a>
-              <a href="/contact" className="ui-btn-secondary inline-flex items-center gap-3 rounded-full border border-white/15 px-5 py-3 text-sm text-white/80">
-                Work with us ↗
+              <a
+                href="/contact"
+                className="ui-btn-secondary inline-flex items-center gap-3 rounded-full border border-white/15 px-5 py-3 text-sm text-white/80"
+              >
+                Start a project ↗
               </a>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-xs text-white/40">
-              <span><i aria-hidden="true" className="status-ripple mr-2 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />Open to selected projects</span>
-              <span>Founded and led from Kenya</span>
+              <span>
+                <i
+                  aria-hidden="true"
+                  className="status-ripple mr-2 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"
+                />
+                Open to selected projects
+              </span>
+              <span>Built in Kenya · Working everywhere</span>
             </div>
           </motion.div>
 
-          <div className="relative mx-auto flex w-full max-w-[560px] items-center justify-center [perspective:1400px]">
+          <div className="hempon-hero-visual-wrap relative mx-auto flex w-full max-w-[560px] items-center justify-center [perspective:1400px]">
             <motion.div
               style={reduceMotion ? undefined : { rotateX, rotateY }}
-              className="relative aspect-[.92] w-full max-w-[440px] [transform-style:preserve-3d]"
+              className="hempon-hero-visual relative aspect-square w-full max-w-[500px] [transform-style:preserve-3d]"
             >
-              <div className="absolute inset-[7%_8%] overflow-hidden rounded-[2.3rem] border border-white/12 bg-[#111315] shadow-2xl shadow-black/50" style={{ transform: "translateZ(20px)" }}>
-                <Image src="/profile.png" alt="Magati Joel, founder of Hempon Group" fill priority sizes="(max-width:1024px) 88vw, 46vw" className="object-cover object-top grayscale-[.18]" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-white/5" />
-                <div className="absolute inset-x-5 bottom-5 flex items-end justify-between">
-                  <div>
-                    <p className="mono text-[9px] uppercase tracking-[.25em] text-white/45">Magati Joel</p>
-                    <p className="mt-1 text-sm font-medium">Founder · Hempon Group</p>
-                  </div>
-                  <span className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/30 text-xs">HG</span>
-                </div>
+              <div aria-hidden="true" className="hempon-hero-aura" />
+              <div
+                aria-hidden="true"
+                className="hempon-hero-orbit hempon-hero-orbit-outer"
+              >
+                <span />
               </div>
-              <div aria-hidden="true" className="pointer-events-none absolute -right-1 top-[12%] hidden rounded-full border border-[#d7ff65]/20 bg-[#08090a]/80 px-4 py-2 font-mono text-[9px] uppercase tracking-[.18em] text-[#d7ff65]/75 backdrop-blur md:block">Ideas → Useful systems</div>
+              <div
+                aria-hidden="true"
+                className="hempon-hero-orbit hempon-hero-orbit-inner"
+              >
+                <span />
+              </div>
+              <div
+                className="hempon-hero-core absolute inset-[16%] grid place-items-center rounded-full border border-white/10 bg-[#0b0d0d]/80 shadow-[0_30px_100px_rgba(0,0,0,.55)] backdrop-blur-sm"
+                style={{ transform: "translateZ(24px)" }}
+              >
+                <div className="hempon-hero-logo-halo absolute inset-[8%] rounded-full" />
+                <Image
+                  src="/logo/logo_round.png"
+                  alt="Hempon Group HG monogram"
+                  width={4096}
+                  height={4096}
+                  priority
+                  sizes="(max-width: 640px) 62vw, (max-width: 1024px) 42vw, 360px"
+                  className="hempon-hero-logo relative z-10 h-[72%] w-[72%] object-contain"
+                />
+              </div>
+              <div className="hempon-hero-label hempon-hero-label-top">
+                <span className="hempon-hero-label-dot" /> DIGITAL PRODUCTS &
+                SYSTEMS <span className="hempon-hero-label-line" />
+              </div>
+              <div className="hempon-hero-label hempon-hero-label-bottom">
+                <span className="hempon-hero-label-line" /> BUILT FOR REAL
+                BUSINESS <span className="hempon-hero-label-dot" />
+              </div>
+              <div className="hempon-hero-coordinate hempon-hero-coordinate-left">
+                HG <span> - </span> DIGITAL
+              </div>
+              <div className="hempon-hero-coordinate hempon-hero-coordinate-right">
+                KENYA · WORKING EVERYWHERE
+              </div>
+              <div
+                aria-hidden="true"
+                className="hempon-hero-spark hempon-hero-spark-one"
+              />
+              <div
+                aria-hidden="true"
+                className="hempon-hero-spark hempon-hero-spark-two"
+              />
             </motion.div>
           </div>
         </div>
         <div className="flex items-center gap-3 pb-2 text-[10px] uppercase tracking-[.28em] text-white/30">
-          <span className="h-px w-10 bg-white/15" />Explore the Hempon portfolio
+          <span className="h-px w-10 bg-white/15" />
+          See what we build
         </div>
       </div>
     </section>
